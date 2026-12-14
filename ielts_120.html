@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS 120分鐘高分衝刺互動平台</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Interactive Subtitle Highlight */
+    .vocab-word {
+      background-color: #fef3c7;
+      color: #b45309;
+      border-bottom: 2px dashed #f59e0b;
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .vocab-word:hover {
+      background-color: #fde68a;
+      color: #78350f;
+    }
+    /* Reading Sentence Locking */
+    .passage-sentence {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .passage-sentence:hover {
+      background-color: #e0e7ff;
+    }
+    .passage-sentence.locked-correct {
+      background-color: #dcfce7;
+      border-bottom: 2px solid #16a34a;
+      color: #14532d;
+      font-weight: 500;
+    }
+    .passage-sentence.locked-wrong {
+      background-color: #fee2e2;
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    /* Waveform Animation */
+    .wave-bar {
+      animation: wave 1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+    @keyframes wave {
+      0%, 100% { height: 8px; }
+      50% { height: 28px; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Course Title -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center font-extrabold text-white shadow-lg">
+          7.5+
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight">IELTS 120分鐘高分衝刺互動平台</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full">
+              Academic Edition
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">劍橋真題級微學習 × 鷹架互動練習 × 教師成績回報系統</p>
+        </div>
+      </div>
+
+      <!-- Student Profile Bar (Name & Class/Seat ID) -->
+      <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
+        <i class="fa-solid fa-user-graduate text-emerald-400 text-xs"></i>
+        <input id="studentNameInput" type="text" placeholder="學生姓名" class="bg-slate-900/80 border border-slate-700 focus:border-indigo-400 focus:outline-none rounded-lg px-2.5 py-1 text-xs text-white w-24 sm:w-28 placeholder-slate-400" />
+        <input id="studentClassInput" type="text" placeholder="班級/座號" class="bg-slate-900/80 border border-slate-700 focus:border-indigo-400 focus:outline-none rounded-lg px-2.5 py-1 text-xs text-white w-24 sm:w-28 placeholder-slate-400" />
+      </div>
+
+      <!-- Center: Global 120-Min Countdown & Progress -->
+      <div class="flex items-center gap-3 sm:gap-4 bg-slate-800/80 border border-slate-700 px-3.5 py-1.5 rounded-xl">
+        <div class="flex items-center gap-2">
+          <i class="fa-regular fa-clock text-amber-400"></i>
+          <div>
+            <div class="text-[10px] text-slate-400 leading-none">總課程倒數</div>
+            <div id="globalTimerDisplay" class="font-mono font-bold text-sm sm:text-base text-amber-400">120:00</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 border-r border-slate-700 pr-3">
+          <button id="globalTimerToggle" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium transition">
+            <i class="fa-solid fa-play mr-1"></i>開始
+          </button>
+          <button id="globalTimerReset" class="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs text-slate-300 transition" title="重設 120 分鐘">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="hidden xl:block w-32">
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-400">完成度</span>
+            <span id="overallProgressText" class="font-bold text-indigo-300">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Estimated Band & Vocab Bank Button -->
+      <div class="flex items-center gap-2.5">
+        <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-right">
+          <div class="text-[10px] text-slate-400 leading-none">預估落點 Band</div>
+          <div id="headerBandScore" class="font-extrabold text-base text-emerald-400">6.5</div>
+        </div>
+
+        <button id="openVocabDrawerBtn" class="relative flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow transition">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span class="hidden sm:inline">單字庫</span>
+          <span id="vocabCountBadge" class="bg-slate-900 text-amber-400 text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
+    
+    <!-- LEFT SIDEBAR: 4 SPRINTS + DIAGNOSTIC DASHBOARD -->
+    <aside id="sidebarNav" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between pt-16 lg:pt-0">
+      <div class="p-4 space-y-2 overflow-y-auto">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 pb-1">
+          課程衝刺單元 (30 分鐘 / 單元)
+        </div>
+
+        <!-- Sprint 1 -->
+        <button data-module="listening" class="module-nav-btn w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 bg-indigo-50 border-indigo-200 shadow-sm">
+          <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
+            <i class="fa-solid fa-headphones"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-indigo-600">SPRINT 1 • 00-30分</span>
+              <span id="badge-listening" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">進行中</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 truncate mt-0.5">聽力 Listening</div>
+            <div class="text-xs text-slate-500 truncate">同義替換與干擾項排除</div>
+          </div>
+        </button>
+
+        <!-- Sprint 2 -->
+        <button data-module="reading" class="module-nav-btn w-full text-left p-3 rounded-xl border border-transparent hover:bg-slate-50 transition-all flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500">SPRINT 2 • 30-60分</span>
+              <span id="badge-reading" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold">未完成</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 truncate mt-0.5">閱讀 Reading</div>
+            <div class="text-xs text-slate-500 truncate">定位技巧與 T/F/NG 判讀</div>
+          </div>
+        </button>
+
+        <!-- Sprint 3 -->
+        <button data-module="writing" class="module-nav-btn w-full text-left p-3 rounded-xl border border-transparent hover:bg-slate-50 transition-all flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
+            <i class="fa-solid fa-pen-nib"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500">SPRINT 3 • 60-90分</span>
+              <span id="badge-writing" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold">未完成</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 truncate mt-0.5">寫作 Writing</div>
+            <div class="text-xs text-slate-500 truncate">Task 2 PEEL 架構與高分句型</div>
+          </div>
+        </button>
+
+        <!-- Sprint 4 -->
+        <button data-module="speaking" class="module-nav-btn w-full text-left p-3 rounded-xl border border-transparent hover:bg-slate-50 transition-all flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
+            <i class="fa-solid fa-microphone-lines"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500">SPRINT 4 • 90-120分</span>
+              <span id="badge-speaking" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold">未完成</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 truncate mt-0.5">口說 Speaking</div>
+            <div class="text-xs text-slate-500 truncate">Part 2 兩分鐘流利度公式</div>
+          </div>
+        </button>
+
+        <div class="pt-3 border-t border-slate-200">
+          <button data-module="dashboard" class="module-nav-btn w-full text-left p-3 rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-indigo-50 hover:from-emerald-100 hover:to-indigo-100 transition-all flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm shadow-sm">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-emerald-700">FINAL REPORT & EXPORT</div>
+              <div class="font-bold text-sm text-slate-900">結業診斷與回報老師</div>
+              <div class="text-xs text-slate-600">雷達圖、一鍵複製與證書匯出</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Tip -->
+      <div class="p-4 m-3 rounded-xl bg-slate-900 text-slate-300 text-xs space-y-1.5">
+        <div class="font-bold text-amber-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-lightbulb"></i> 黃金學習比例提示
+        </div>
+        <p class="leading-relaxed text-slate-400">
+          每個單元遵循 <strong class="text-white">7分影片 → 13分練習 → 10分測驗</strong>。點擊影片字幕中的<span class="text-amber-300 underline">黃色單字</span>可即時查詢並收入生字本！
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+      
+      <!-- MODULE HEADER & 3-STEP WORKFLOW TABS (Hidden on Dashboard) -->
+      <div id="sprintWorkflowContainer">
+        <!-- Module Title Banner -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="currentSprintBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">SPRINT 1 • 00-30 分鐘</span>
+              <span class="text-xs text-slate-400">目標分數：Band 7.0+</span>
+            </div>
+            <h2 id="currentModuleTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">聽力 Listening：同義替換與干擾項排除</h2>
+            <p id="currentModuleDesc" class="text-sm text-slate-600 mt-1">掌握 IELTS Part 3/4 學術對話中的轉折詞陷阱（However, Actually）與高頻同義字替換邏輯。</p>
+          </div>
+
+          <!-- 3-Stage Stepper Tabs -->
+          <div class="flex bg-slate-100 p-1.5 rounded-xl shrink-0 self-start md:self-center">
+            <button data-stage="video" class="stage-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm transition">
+              <i class="fa-solid fa-circle-play"></i>
+              <span>1. 核心影片</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-indigo-50 text-indigo-600 rounded">7m</span>
+            </button>
+            <button data-stage="practice" class="stage-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition">
+              <i class="fa-solid fa-puzzle-piece"></i>
+              <span>2. 互動練習</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-600 rounded">13m</span>
+            </button>
+            <button data-stage="quiz" class="stage-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition">
+              <i class="fa-solid fa-stopwatch"></i>
+              <span>3. 限時測驗</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-600 rounded">10m</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- STAGE 1: INTERACTIVE VIDEO PLAYER (7 MINS)                -->
+        <!-- ========================================================= -->
+        <section id="stage-video" class="stage-panel space-y-6">
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <!-- Left/Main: Simulated Interactive Video Canvas -->
+            <div class="xl:col-span-2 bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-800 flex flex-col">
+              <!-- Video Visual Slide Display -->
+              <div class="relative aspect-video bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-10 flex flex-col justify-between select-none">
+                <!-- Top Overlay Info -->
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-full border border-white/10">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    IELTS Masterclass Micro-Lecture
+                  </span>
+                  <span id="videoChapterIndicator" class="bg-indigo-600/40 text-indigo-200 px-2.5 py-1 rounded-full border border-indigo-400/30 font-medium">
+                    章節 1 / 4
+                  </span>
+                </div>
+
+                <!-- Dynamic Slide Content -->
+                <div id="videoSlideContent" class="my-auto text-center max-w-xl mx-auto space-y-3">
+                  <!-- Populated by JS -->
+                </div>
+
+                <!-- Live Bilingual Interactive Subtitle Bar -->
+                <div class="bg-black/75 backdrop-blur-md border border-white/15 rounded-xl p-3.5 text-center space-y-1">
+                  <p id="videoSubEn" class="text-white text-sm sm:text-base font-medium leading-relaxed">
+                    <!-- English Subtitle with clickable vocab -->
+                  </p>
+                  <p id="videoSubZh" class="text-amber-300/90 text-xs sm:text-sm">
+                    <!-- Traditional Chinese translation -->
+                  </p>
+                </div>
+
+                <!-- MID-VIDEO MANDATORY CHECKPOINT MODAL OVERLAY (Triggers at 50%) -->
+                <div id="videoCheckpointOverlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md z-20 flex items-center justify-center p-4">
+                  <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
+                    <div class="flex items-center gap-2 text-amber-600 font-extrabold text-xs uppercase tracking-wider">
+                      <i class="fa-solid fa-circle-pause text-base"></i>
+                      <span>強制暫停檢核點 (Mid-Video Checkpoint)</span>
+                    </div>
+                    <h4 id="checkpointQuestion" class="font-bold text-base sm:text-lg text-slate-900">
+                      檢核問題載入中...
+                    </h4>
+                    <div id="checkpointOptions" class="space-y-2">
+                      <!-- Options injected by JS -->
+                    </div>
+                    <div id="checkpointFeedback" class="hidden text-xs font-semibold p-2.5 rounded-lg"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Controls Bar -->
+              <div class="bg-slate-950 px-4 py-3 border-t border-slate-800 space-y-2">
+                <!-- Scrubber Bar with 50% Checkpoint Marker -->
+                <div class="relative flex items-center">
+                  <input id="videoScrubber" type="range" min="0" max="100" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500" />
+                  <!-- 50% Checkpoint Pin -->
+                  <div class="absolute left-1/2 -translate-x-1/2 -top-1.5 pointer-events-none flex flex-col items-center" title="50% 強制檢核點">
+                    <span class="w-3 h-3 rounded-full bg-amber-400 border-2 border-slate-950 shadow"></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-300">
+                  <div class="flex items-center gap-3">
+                    <button id="videoPlayPauseBtn" class="w-8 h-8 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition">
+                      <i class="fa-solid fa-play"></i>
+                    </button>
+                    <span class="font-mono"><span id="videoCurrentTime">00:00</span> / 07:00</span>
+                    <span id="checkpointStatusPill" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px]">
+                      <i class="fa-solid fa-lock mr-1"></i>50% 處設有關卡
+                    </span>
+                  </div>
+                  <button id="triggerCheckpointDemoBtn" class="text-xs text-indigo-400 hover:text-indigo-300 underline">
+                    跳至 50% 檢核點測試
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Transcript & Key Takeaways -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-closed-captioning text-indigo-600"></i>
+                    互動式雙語逐字稿
+                  </h3>
+                  <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">
+                    點擊黃字收單字
+                  </span>
+                </div>
+                <div id="videoTranscriptList" class="space-y-3 max-h-80 overflow-y-auto pr-1 text-sm">
+                  <!-- Transcript items populated by JS -->
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100">
+                <button onclick="switchStage('practice')" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <span>完成影片，進入 13 分鐘互動練習</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STAGE 2: INTERACTIVE PRACTICE (13 MINS)                   -->
+        <!-- ========================================================= -->
+        <section id="stage-practice" class="stage-panel hidden space-y-6">
+          <div id="practiceDynamicContainer" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <!-- Dynamically rendered unique practice mechanic per module -->
+          </div>
+          <div class="flex justify-end">
+            <button onclick="switchStage('quiz')" class="py-3 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <span>練習完成，進入 10 分鐘限時測驗</span>
+              <i class="fa-solid fa-stopwatch"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STAGE 3: TIMED MINI-QUIZ (10 MINS)                        -->
+        <!-- ========================================================= -->
+        <section id="stage-quiz" class="stage-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <!-- Quiz Header with 10-Min Countdown -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">
+                  Simulated IELTS Exam Mode
+                </span>
+                <h3 id="quizModuleHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+                  單元實戰限時小測
+                </h3>
+              </div>
+
+              <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-xl">
+                <i class="fa-solid fa-hourglass-half text-amber-400"></i>
+                <div>
+                  <div class="text-[10px] text-slate-400 leading-none">本單元測驗剩餘</div>
+                  <div id="moduleQuizTimer" class="font-mono font-bold text-lg text-amber-400">10:00</div>
+                </div>
+                <button id="toggleModuleQuizTimerBtn" class="ml-2 px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-semibold">
+                  暫停
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Quiz Body -->
+            <div id="quizDynamicContainer">
+              <!-- Populated by JS per module -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DIAGNOSTIC DASHBOARD VIEW (5TH TAB)                       -->
+      <!-- ========================================================= -->
+      <section id="diagnosticDashboardView" class="hidden space-y-6">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+              IELTS 120-MIN ACADEMIC DIAGNOSTIC REPORT
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">結業四維能力診斷與教師回報單</h2>
+            <p class="text-slate-300 text-sm max-w-2xl">
+              請確認上方已填寫<strong class="text-amber-300">「學生姓名」與「班級/座號」</strong>，點擊右側按鈕即可一鍵複製完整學習紀錄（含測驗分數、錯題診斷、寫作段落與口說逐字稿）傳送給老師。
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 shrink-0">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[150px]">
+              <div class="text-xs text-indigo-200 font-semibold">綜合預估分數</div>
+              <div id="dashOverallBand" class="text-4xl font-black text-amber-400 my-1">6.5</div>
+              <div id="dashBandLabel" class="text-xs text-emerald-300 font-medium">Academic Band</div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <button onclick="copyTeacherReport()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-copy"></i>
+                <span>一鍵複製成績單傳送給老師</span>
+              </button>
+              <button onclick="downloadHtmlCertificate()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>匯出學習診斷單 (可列印 A4)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left: Dynamic SVG Radar Chart -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center justify-between">
+            <div class="w-full flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900 text-lg">四維能力分佈雷達圖</h3>
+              <span class="text-xs text-slate-400">滿分 Band 9.0</span>
+            </div>
+            
+            <!-- SVG Radar Chart Container -->
+            <div class="w-full max-w-[360px] aspect-square flex items-center justify-center my-2">
+              <svg id="radarChartSvg" viewBox="0 0 360 360" class="w-full h-full overflow-visible">
+                <!-- Rendered dynamically via JS -->
+              </svg>
+            </div>
+
+            <!-- 4 Skill Score Pills -->
+            <div class="grid grid-cols-4 gap-2 w-full pt-4 border-t border-slate-100 text-center">
+              <div class="p-2 rounded-xl bg-indigo-50">
+                <div class="text-[11px] font-bold text-indigo-600">聽力 L</div>
+                <div id="dashScoreL" class="text-lg font-extrabold text-slate-900">6.5</div>
+              </div>
+              <div class="p-2 rounded-xl bg-emerald-50">
+                <div class="text-[11px] font-bold text-emerald-600">閱讀 R</div>
+                <div id="dashScoreR" class="text-lg font-extrabold text-slate-900">6.5</div>
+              </div>
+              <div class="p-2 rounded-xl bg-amber-50">
+                <div class="text-[11px] font-bold text-amber-600">寫作 W</div>
+                <div id="dashScoreW" class="text-lg font-extrabold text-slate-900">6.0</div>
+              </div>
+              <div class="p-2 rounded-xl bg-rose-50">
+                <div class="text-[11px] font-bold text-rose-600">口說 S</div>
+                <div id="dashScoreS" class="text-lg font-extrabold text-slate-900">6.5</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Personalized Study Prescriptions & Student Output Preview -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div>
+              <h3 class="font-bold text-slate-900 text-lg">個人化考前弱點處方籤</h3>
+              <p class="text-xs text-slate-500 mt-0.5">根據各單元真題測驗得分與 AI 批改結果自動生成</p>
+            </div>
+
+            <div id="recommendationsList" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-700">本次課程累積高頻生字</div>
+                <div class="text-xs text-slate-500 mt-0.5">已儲存 <span id="dashVocabTotal" class="font-bold text-indigo-600">0</span> 個雅思學術詞彙</div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="resetAllStudentProgress()" class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+                  清除紀錄重練
+                </button>
+                <button onclick="openVocabDrawer()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                  複習單字庫
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING VOCABULARY POPUP CARD                            -->
+  <!-- ========================================================= -->
+  <div id="vocabPopover" class="hidden fixed z-50 w-72 bg-white rounded-2xl shadow-2xl border border-amber-200 p-4 transition-all">
+    <div class="flex items-start justify-between">
+      <div>
+        <span id="popWord" class="text-lg font-extrabold text-slate-900">mitigate</span>
+        <span id="popPhonetic" class="text-xs text-slate-500 ml-1.5 font-mono">/ˈmɪt.ɪ.ɡeɪt/</span>
+      </div>
+      <button onclick="closeVocabPopover()" class="text-slate-400 hover:text-slate-600 p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="mt-1">
+      <span id="popPos" class="inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">verb • Band 7.5</span>
+    </div>
+    <p id="popDef" class="text-sm text-slate-700 font-medium mt-2">減輕，緩和（痛苦、嚴重性等）</p>
+    <p id="popExample" class="text-xs text-slate-500 italic mt-1.5 bg-slate-50 p-2 rounded-lg border border-slate-100">
+      "Strict regulations were introduced to mitigate environmental damage."
+    </p>
+    <button id="saveVocabBtn" class="mt-3 w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
+      <i class="fa-solid fa-plus"></i>
+      <span>加入個人單字庫</span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PERSONAL VOCABULARY BANK DRAWER                           -->
+  <!-- ========================================================= -->
+  <div id="vocabDrawerBackdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex justify-end">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-slate-900">個人雅思高頻單字庫</h3>
+              <p class="text-xs text-slate-500">點擊影片字幕高亮詞彙即可隨時收藏</p>
+            </div>
+          </div>
+          <button onclick="closeVocabDrawer()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div id="savedVocabList" class="mt-4 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 mt-6">
+        <button onclick="closeVocabDrawer()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition">
+          返回課程學習
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">已加入單字庫！</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & DATA                       -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'ielts_120_sprint_state_v2';
+
+    // -----------------------------------------------------------
+    // 1. EXPANDED IELTS ACADEMIC DICTIONARY (24 BAND 7-8+ WORDS)
+    // -----------------------------------------------------------
+    const VOCAB_DICT = {
+      // Listening Unit
+      mitigate: { word: 'mitigate', phonetic: '/ˈmɪt.ɪ.ɡeɪt/', pos: 'verb • Band 7.5', def: '減輕，緩和（風險、損害或嚴重性）', example: 'Urban vertical farms help mitigate the environmental toll of long-distance food transport.' },
+      unprecedented: { word: 'unprecedented', phonetic: '/ʌnˈpres.ɪ.den.tɪd/', pos: 'adj • Band 8.0', def: '史無前例的，空前的', example: 'Global metropolises are experiencing unprecedented demographic expansion.' },
+      arable: { word: 'arable', phonetic: '/ˈær.ə.bəl/', pos: 'adj • Band 7.5', def: '適於耕種的，可開墾的', example: 'Soil erosion has drastically reduced the availability of arable land worldwide.' },
+      proliferation: { word: 'proliferation', phonetic: '/prəˌlɪf.əˈreɪ.ʃən/', pos: 'noun • Band 8.0', def: '激增，迅速擴散', example: 'The proliferation of LED technology has lowered indoor farming costs.' },
+      yield: { word: 'yield', phonetic: '/jiːld/', pos: 'noun/verb • Band 7.0', def: '產量，收益；產出', example: 'Hydroponic towers produce a significantly higher annual crop yield per square meter.' },
+      retrofit: { word: 'retrofit', phonetic: '/ˈret.rəʊ.fɪt/', pos: 'verb • Band 8.0', def: '翻新改造（舊建築或設備以加裝新系統）', example: 'Developers can retrofit abandoned warehouses into automated agricultural hubs.' },
+
+      // Reading Unit
+      cognitive: { word: 'cognitive', phonetic: '/ˈkɒɡ.nə.tɪv/', pos: 'adj • Band 7.5', def: '認知的，大腦思維過程的', example: 'Frequent task-switching imposes a heavy cognitive load on working memory.' },
+      ubiquitous: { word: 'ubiquitous', phonetic: '/juːˈbɪk.wɪ.təs/', pos: 'adj • Band 8.0', def: '無所不在的，普遍存在的', example: 'Push notifications have become ubiquitous in modern academic and professional life.' },
+      detriment: { word: 'detriment', phonetic: '/ˈdet.rɪ.mənt/', pos: 'noun • Band 7.5', def: '損害，危害（to the detriment of）', example: 'Students often check social media to the detriment of deep reading comprehension.' },
+      empirical: { word: 'empirical', phonetic: '/ɪmˈpɪr.ɪ.kəl/', pos: 'adj • Band 8.0', def: '實證的，以實驗或觀察為依據的', example: 'Empirical evidence suggests that human brains process tasks sequentially rather than simultaneously.' },
+      susceptibility: { word: 'susceptibility', phonetic: '/səˌsep.təˈbɪl.ə.ti/', pos: 'noun • Band 8.0', def: '易受影響性，敏感度', example: 'Chronic multitaskers show heightened susceptibility to irrelevant environmental distractions.' },
+      replenish: { word: 'replenish', phonetic: '/rɪˈplen.ɪʃ/', pos: 'verb • Band 7.5', def: '補充，恢復（精力或資源）', example: 'Periods of uninterrupted rest are essential to replenish depleted attentional reserves.' },
+
+      // Writing Unit
+      exacerbate: { word: 'exacerbate', phonetic: '/ɪɡˈzæs.ə.beɪt/', pos: 'verb • Band 8.0', def: '使惡化，加劇', example: 'Overlooking practical competencies may exacerbate graduate unemployment rates.' },
+      indispensable: { word: 'indispensable', phonetic: '/ˌɪn.dɪˈspen.sə.bəl/', pos: 'adj • Band 7.5', def: '不可或缺的，至關重要的', example: 'Critical reasoning remains an indispensable asset in an automated economy.' },
+      foster: { word: 'foster', phonetic: '/ˈfɒs.tər/', pos: 'verb • Band 7.5', def: '培養，促進（能力或發展）', example: 'Higher education should foster both theoretical inquiry and vocational adaptability.' },
+      autonomy: { word: 'autonomy', phonetic: '/ɔːˈtɒn.ə.mi/', pos: 'noun • Band 7.5', def: '自主權，獨立性', example: 'Flexible schedules grant employees greater autonomy over their daily workflow.' },
+      disparity: { word: 'disparity', phonetic: '/dɪˈspær.ə.ti/', pos: 'noun • Band 8.0', def: '（不公平的）差距，懸殊', example: 'There is a widening disparity between academic curricula and industry expectations.' },
+      tangible: { word: 'tangible', phonetic: '/ˈtæn.dʒə.bəl/', pos: 'adj • Band 7.5', def: '切實的，有形的，可感知的', example: 'Internships provide students with tangible workplace experience prior to graduation.' },
+
+      // Speaking Unit
+      perseverance: { word: 'perseverance', phonetic: '/ˌpɜː.sɪˈvɪə.rəns/', pos: 'noun • Band 8.0', def: '毅力，堅持不懈', example: 'Acquiring fluency in a foreign language demands sustained perseverance.' },
+      daunting: { word: 'daunting', phonetic: '/ˈdɔːn.tɪŋ/', pos: 'adj • Band 7.5', def: '令人卻步的，艱鉅的', example: 'At the outset, memorizing complex musical notation felt rather daunting.' },
+      proficiency: { word: 'proficiency', phonetic: '/prəˈfɪʃ.ən.si/', pos: 'noun • Band 7.5', def: '熟練，精通', example: 'After two years of deliberate practice, I finally achieved technical proficiency.' },
+      milestone: { word: 'milestone', phonetic: '/ˈmaɪl.stəʊn/', pos: 'noun • Band 7.0', def: '里程碑，重要階段', example: 'Completing my first full-length presentation was a major personal milestone.' },
+      rewarding: { word: 'rewarding', phonetic: '/rɪˈwɔː.dɪŋ/', pos: 'adj • Band 7.0', def: '值得的，有成就感的', example: 'Looking back, the steep learning curve made the eventual success deeply rewarding.' },
+      intuitive: { word: 'intuitive', phonetic: '/ɪnˈtjuː.ɪ.tɪv/', pos: 'adj • Band 7.5', def: '直覺的，得心應手的', example: 'Once muscle memory kicked in, the entire process became completely intuitive.' }
+    };
+
+    // -----------------------------------------------------------
+    // 2. AUTHENTIC CAMBRIDGE IELTS ACADEMIC MODULE DATA (4 SPRINTS)
+    // -----------------------------------------------------------
+    const MODULES = {
+      listening: {
+        id: 'listening',
+        badge: 'SPRINT 1 • 00-30 分鐘',
+        title: '聽力 Listening Part 4：學術講座同義替換與訊號詞',
+        desc: '主題：Urban Vertical Farming & Hydroponic Systems。掌握學術獨白中的轉折訊號詞（Notwithstanding, Conversely）與高頻同義改寫。',
+        video: {
+          slides: [
+            { tag: 'Part 4 講座結構', heading: 'Signpost Language 訊號詞導航', sub: '講者透過 "Turning now to..." 與 "Notwithstanding..." 提示考題段落切換' },
+            { tag: '同義替換法則', heading: 'Academic Paraphrasing 學術改寫', sub: 'limited farmland → scarcity of arable terrain | higher output → elevated crop yield' },
+            { tag: '干擾項排除', heading: 'Beware of Concessive Clauses 讓步陷阱', sub: '聽到 "While initial setup costs are prohibitive..." 時，重點往往在後面的轉折主句！' },
+            { tag: '實戰預告', heading: '6 組學術詞彙配對 + Part 4 聽寫填空', sub: '點擊右側逐字稿黃色單字可收入個人單字庫，隨後進入互動練習！' }
+          ],
+          transcript: [
+            {
+              time: '00:20',
+              en: 'Welcome to today’s lecture on agricultural innovation. As <span class="vocab-word" data-word="unprecedented">unprecedented</span> urbanization consumes fertile land, traditional farming faces a severe shortage of <span class="vocab-word" data-word="arable">arable</span> terrain.',
+              zh: '歡迎來到今天的農業創新講座。隨著空前的都市化消耗肥沃土地，傳統農業面臨可耕地嚴重短缺。'
+            },
+            {
+              time: '02:05',
+              en: 'To <span class="vocab-word" data-word="mitigate">mitigate</span> supply chain vulnerabilities, agronomists have accelerated the <span class="vocab-word" data-word="proliferation">proliferation</span> of indoor vertical farms.',
+              zh: '為了緩解供應鏈的脆弱性，農學家加速了室內垂直農場的普及擴散。'
+            },
+            {
+              time: '03:50',
+              en: 'By stacking aeroponic trays vertically, operators achieve an annual crop <span class="vocab-word" data-word="yield">yield</span> up to twenty times higher than conventional fields.',
+              zh: '透過垂直堆疊氣耕托盤，營運商能獲得比傳統農田高出二十倍的年作物產量。'
+            },
+            {
+              time: '05:40',
+              en: 'Notwithstanding high initial energy bills, municipalities increasingly <span class="vocab-word" data-word="retrofit">retrofit</span> vacant industrial buildings into automated urban greenhouses.',
+              zh: '儘管初期電費高昂，各市政府仍日益將閒置工業建築翻新改造成自動化都市溫室。'
+            }
+          ],
+          checkpoint: {
+            question: '【50% 檢核點】當 Part 4 講者說："Notwithstanding high initial capital expenditure, municipal planners are eager to retrofit vacant warehouses." 講者的核心態度為何？',
+            options: [
+              'A. 因為初期資金過高，規劃者決定放棄翻新倉庫',
+              'B. 儘管初期資金高昂，規劃者仍積極推動將閒置倉庫改建為農場',
+              'C. 倉庫翻新的成本比建造新溫室更為低廉'
+            ],
+            correctIndex: 1,
+            explanation: '精準！Notwithstanding 意為「儘管（＝Despite）」，引導讓步狀語，真正的考點重心在後方主句（規劃者仍積極改建倉庫）。'
+          }
+        },
+        quiz: [
+          {
+            q: '1. [Part 4 Lecture Excerpt] "Unlike open-field agriculture, which loses vast quantities of moisture through evaporation, closed-loop hydroponic systems recycle roughly 95 percent of their water." — What advantage of hydroponic systems is emphasized?',
+            options: [
+              'A. They eliminate the need for artificial nutrients.',
+              'B. They conserve almost all of the water utilized.',
+              'C. They operate entirely without electrical power.'
+            ],
+            answer: 1,
+            explain: '原文指出閉環水耕系統可回收約 95% 的水資源（recycle roughly 95 percent），對應選項 B 的 conserve almost all of the water。'
+          },
+          {
+            q: '2. [Part 4 Lecture Excerpt] "Early vertical farms focused exclusively on leafy greens; however, recent breakthroughs in spectrum-specific LED lighting have made fruiting crops such as strawberries commercially viable." — What enabled the cultivation of strawberries?',
+            options: [
+              'A. Lower land taxes in city centers',
+              'B. Advances in tailored LED lighting wavelengths',
+              'C. Reduced consumer demand for leafy vegetables'
+            ],
+            answer: 1,
+            explain: '轉折詞 however 之後指出 spectrum-specific LED lighting 的突破使草莓等果實類作物具備商業可行性。'
+          },
+          {
+            q: '3. [Part 4 Lecture Excerpt] "Critics frequently point to the substantial carbon footprint of climate-control units; nevertheless, when facilities are powered by municipal solar grids, overall emissions drop dramatically." — Under what condition do emissions decrease?',
+            options: [
+              'A. When climate-control systems are switched off at night',
+              'B. When electricity is sourced from urban solar networks',
+              'C. When crops are exported via rail rather than road'
+            ],
+            answer: 1,
+            explain: 'nevertheless 後方的條件子句明確說明：when facilities are powered by municipal solar grids（由市政太陽能電網供電時）。'
+          },
+          {
+            q: '4. [Part 4 Lecture Excerpt] "Rather than constructing costly skyscrapers from scratch, several European startups prefer to retrofit disused subterranean bomb shelters." — How do these startups acquire space?',
+            options: [
+              'A. By converting abandoned underground shelters',
+              'B. By erecting high-rise glass towers',
+              'C. By purchasing rural farmland'
+            ],
+            answer: 0,
+            explain: 'retrofit disused subterranean bomb shelters 意為「改造廢棄的地下防空洞」，對應選項 A。'
+          },
+          {
+            q: '5. In IELTS Listening Part 4, which academic verb best paraphrases "repurpose an old building with modern equipment"?',
+            options: [
+              'A. Exacerbate',
+              'B. Retrofit',
+              'C. Deteriorate'
+            ],
+            answer: 1,
+            explain: 'Retrofit 專指為舊建築或機械加裝新系統以進行改造翻新。'
+          },
+          {
+            q: '6. [Part 4 Summary Conclusion] "Ultimately, vertical agriculture is not intended to replace rural farming entirely, but rather to bolster urban food resilience during extreme weather events." — What is the primary role of vertical farming?',
+            options: [
+              'A. To completely abolish traditional countryside farms',
+              'B. To strengthen city food security against climate disruptions',
+              'C. To lower global grain export prices'
+            ],
+            answer: 1,
+            explain: 'bolster urban food resilience during extreme weather events 同義改寫為 strengthen city food security against climate disruptions。'
+          }
+        ]
+      },
+
+      reading: {
+        id: 'reading',
+        badge: 'SPRINT 2 • 30-60 分鐘',
+        title: '閱讀 Reading：認知負荷與數位多工（學術長文實戰）',
+        desc: '主題：The Cognitive Impact of Digital Multitasking and Attention Fragmentation。訓練「證據句鎖定法」與 T/F/NG 邏輯邊界判讀。',
+        video: {
+          slides: [
+            { tag: '閱讀定位核心', heading: 'Anchor-First Scanning 錨點掃描法', sub: '先鎖定人名（Dr. Gloria Mark）、數據（23 minutes）與專有名詞，切忌盲目通讀' },
+            { tag: '判讀邊界 01', heading: 'FALSE ≠ Unknown（矛盾 vs 未知）', sub: '只有當題幹與原文「邏輯完全互斥」時才選 FALSE；找不到比較關係一律選 NOT GIVEN' },
+            { tag: '獨家訓練機制', heading: '證據句鎖定 (Evidence Sentence Locking)', sub: '練習區提供 4 段完整學術文章，必須先點擊正確證據句（或無證據按鈕）才能解鎖選項！' },
+            { tag: '真題題型覆蓋', heading: 'T/F/NG + 段落資訊配對 + 摘要填空', sub: '測驗區包含 6 題劍橋學術閱讀混合題型，附逐句解析！' }
+          ],
+          transcript: [
+            {
+              time: '00:25',
+              en: 'In IELTS Academic Reading, passages examine complex phenomena such as how <span class="vocab-word" data-word="ubiquitous">ubiquitous</span> digital alerts fragment human concentration.',
+              zh: '在雅思學術閱讀中，文章常探討如無所不在的數位通知如何使人類專注力碎片化等複雜現象。'
+            },
+            {
+              time: '02:15',
+              en: 'To distinguish FALSE from NOT GIVEN, isolate the exact sentence describing the <span class="vocab-word" data-word="cognitive">cognitive</span> penalty of task switching.',
+              zh: '要區分 FALSE 與 NOT GIVEN，需精準定位描述任務切換「認知代價」的原文句子。'
+            },
+            {
+              time: '04:00',
+              en: 'If <span class="vocab-word" data-word="empirical">empirical</span> studies show multitasking harms accuracy, a claim that it "improves precision" is unambiguously FALSE.',
+              zh: '若實證研究顯示多工會損害準確度，則聲稱它「提升精確度」的敘述無疑是 FALSE。'
+            },
+            {
+              time: '05:50',
+              en: 'Conversely, if the text never compares smartphone users with tablet users, any comparison between those two devices is NOT GIVEN.',
+              zh: '相反地，若文章從未比較手機用戶與平板用戶，則任何關於這兩種裝置的比較皆為 NOT GIVEN。'
+            }
+          ],
+          checkpoint: {
+            question: '【50% 檢核點】原文寫道：「研究顯示頻繁切換視窗會使工作記憶準確率下降 20%。」題目敘述為：「研究人員發現男性比女性更容易受到視窗切換的影響。」請問應判讀為？',
+            options: [
+              'A. FALSE（因為原文說準確率下降 20%）',
+              'B. NOT GIVEN（原文並未針對性別差異進行比較或提及）',
+              'C. TRUE（符合一般認知心理學推測）'
+            ],
+            correctIndex: 1,
+            explanation: '完全正確！原文完全未提及男性與女性的差異比較，切忌腦補，應果斷選擇 NOT GIVEN。'
+          }
+        },
+        passageParagraphs: [
+          {
+            label: 'Paragraph A',
+            sentences: [
+              { id: 's1', text: 'In an era defined by ubiquitous connectivity, knowledge workers and university students routinely toggle between emails, instant messages, and academic texts.' },
+              { id: 's2', text: 'While many individuals pride themselves on being proficient multitaskers, empirical findings in cognitive neuroscience demonstrate that the human brain does not execute complex tasks simultaneously.' },
+              { id: 's3', text: 'Instead, it engages in rapid task-switching, a process that incurs a measurable metabolic and cognitive cost each time attention shifts from one stimulus to another.' }
+            ]
+          },
+          {
+            label: 'Paragraph B',
+            sentences: [
+              { id: 's4', text: 'Research conducted by Dr. Gloria Mark at the University of California revealed that following a single digital interruption, it takes an average of 23 minutes and 15 seconds to fully regain deep focus on the original assignment.' },
+              { id: 's5', text: 'During this recovery interval, individuals operate with reduced working-memory capacity, leading to higher error rates and superficial information encoding.' },
+              { id: 's6', text: 'Consequently, chronic media multitasking occurs to the direct detriment of analytical reasoning and long-term knowledge retention.' }
+            ]
+          },
+          {
+            label: 'Paragraph C',
+            sentences: [
+              { id: 's7', text: 'Furthermore, neuroscientist Clifford Nass observed that heavy multitaskers exhibit heightened susceptibility to irrelevant environmental cues, even when attempting to concentrate on a solitary offline task.' },
+              { id: 's8', text: 'Their attentional filter becomes progressively weakened, making it harder to suppress distractions.' }
+            ]
+          },
+          {
+            label: 'Paragraph D',
+            sentences: [
+              { id: 's9', text: 'To counteract attention fragmentation, cognitive psychologists advocate structured intervals of monotasking, such as disabling non-essential notifications for 90-minute blocks.' },
+              { id: 's10', text: 'Incorporating brief screen-free breaks allows prefrontal neural circuits to replenish depleted attentional reserves, thereby restoring sustained intellectual productivity.' }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            q: '1. [T/F/NG] According to cognitive neuroscience, the human brain is capable of performing multiple demanding mental operations at the exact same moment.',
+            options: ['A. TRUE', 'B. FALSE', 'C. NOT GIVEN'],
+            answer: 1,
+            explain: 'Paragraph A 第 2 句明確指出：the human brain does not execute complex tasks simultaneously（不會同時執行複雜任務），與題幹矛盾，故為 FALSE。'
+          },
+          {
+            q: '2. [T/F/NG] Dr. Gloria Mark’s research found that university students suffer greater focus loss than full-time corporate employees.',
+            options: ['A. TRUE', 'B. FALSE', 'C. NOT GIVEN'],
+            answer: 2,
+            explain: 'Paragraph B 僅提及 Dr. Gloria Mark 發現平均需要 23 分 15 秒恢復專注，並未比較「大學生」與「全職員工」的專注力流失程度，故為 NOT GIVEN。'
+          },
+          {
+            q: '3. [T/F/NG] Heavy media multitaskers struggle to ignore background distractions even when working without digital devices.',
+            options: ['A. TRUE', 'B. FALSE', 'C. NOT GIVEN'],
+            answer: 0,
+            explain: 'Paragraph C 指出重度多工者 exhibit heightened susceptibility to irrelevant environmental cues, even when attempting to concentrate on a solitary offline task，與題幹完全一致（TRUE）。'
+          },
+          {
+            q: '4. [Paragraph Matching] Which paragraph contains a specific time measurement required to restore concentration after an interruption?',
+            options: ['A. Paragraph A', 'B. Paragraph B', 'C. Paragraph C', 'D. Paragraph D'],
+            answer: 1,
+            explain: 'Paragraph B 明確給出具體時間數據：23 minutes and 15 seconds。'
+          },
+          {
+            q: '5. [Paragraph Matching] Which paragraph recommends practical behavioral strategies to restore depleted mental focus?',
+            options: ['A. Paragraph A', 'B. Paragraph B', 'C. Paragraph C', 'D. Paragraph D'],
+            answer: 3,
+            explain: 'Paragraph D 提出關閉非必要通知 90 分鐘與無螢幕休息等具體建議以恢復專注力（replenish depleted attentional reserves）。'
+          },
+          {
+            q: '6. [Summary Completion] Complete the sentence with the most accurate word from the passage: "Taking short breaks away from screens helps __________ exhausted attentional resources."',
+            options: ['A. exacerbate', 'B. replenish', 'C. fragment'],
+            answer: 1,
+            explain: '對應 Paragraph D 原文：allows prefrontal neural circuits to replenish depleted attentional reserves。'
+          }
+        ]
+      },
+
+      writing: {
+        id: 'writing',
+        badge: 'SPRINT 3 • 60-90 分鐘',
+        title: '寫作 Writing Task 2：PEEL 論證架構與學術詞彙升級',
+        desc: '主題：高等教育應專注學術理論或實用就業技能（To what extent do you agree or disagree?）。掌握名詞化結構與四維評分標準。',
+        video: {
+          slides: [
+            { tag: 'Task 2 題型解析', heading: 'Agree / Disagree 雙邊平衡或一邊倒結構', sub: '清楚表明立場（Clear Position）是 Task Response 邁向 Band 7+ 的首要條件' },
+            { tag: '主體段核心公式', heading: 'PEEL 四步擴寫法（110–140 字 / 段）', sub: 'Point (核心論點) → Explain (因果推演) → Example (具體實例) → Link (回扣題幹)' },
+            { tag: '詞彙與文法升級', heading: 'Nominalization 名詞化與從句嵌套', sub: '將 "Universities only teach theory" 升級為 "An exclusively theoretical curriculum..."' },
+            { tag: '實戰評分標準', heading: 'TR • CC • LR • GRA 四維即時診斷', sub: '測驗區撰寫的完整段落將自動納入「教師成績回報單」供老師批閱！' }
+          ],
+          transcript: [
+            {
+              time: '00:25',
+              en: 'In IELTS Writing Task 2, examiners penalize vague generalizations; every body paragraph must <span class="vocab-word" data-word="foster">foster</span> a clear logical progression.',
+              zh: '在雅思寫作 Task 2 中，考官會對模糊的泛論扣分；每個主體段都必須建立清晰的邏輯推進。'
+            },
+            {
+              time: '02:10',
+              en: 'For example, when arguing for vocational training, explain how overlooking practical skills can <span class="vocab-word" data-word="exacerbate">exacerbate</span> youth unemployment and widen the <span class="vocab-word" data-word="disparity">disparity</span> between graduates and industry needs.',
+              zh: '例如，在論證職業訓練的重要性時，可解釋忽略實用技能如何加劇青年失業並擴大畢業生與產業需求之間的差距。'
+            },
+            {
+              time: '04:05',
+              en: 'Support your explanation with a <span class="vocab-word" data-word="tangible">tangible</span> example, such as mandatory engineering internships or clinical placements.',
+              zh: '用切實的例子支持你的解釋，例如必修的工程實習或臨床見習。'
+            },
+            {
+              time: '05:50',
+              en: 'Conclude by linking back to the prompt, demonstrating why blending theory with practice is <span class="vocab-word" data-word="indispensable">indispensable</span> for modern higher education.',
+              zh: '最後回扣題目作結，闡明為何將理論與實務結合對現代高等教育不可或缺。'
+            }
+          ],
+          checkpoint: {
+            question: '【50% 檢核點】在寫作 Task 2 的 Coherence and Cohesion（連貫與銜接）評分中，下列哪種寫法最能展現高水準邏輯銜接？',
+            options: [
+              'A. 每句話開頭都機械式堆砌 Firstly, Secondly, Thirdly, Finally',
+              'B. 運用指代詞（This discrepancy...）與因果連接詞（Consequently, Thereby + V-ing）自然串聯前後句語意',
+              'C. 把所有論點寫成一個長達 100 字且沒有句點的句子'
+            ],
+            correctIndex: 1,
+            explanation: '完全正確！Band 7.5+ 的連貫性依賴「語意指代（Referencing）」與精準的因果從句，而非機械式羅列序數詞。'
+          }
+        }
+      },
+
+      speaking: {
+        id: 'speaking',
+        badge: 'SPRINT 4 • 90-120 分鐘',
+        title: '口說 Speaking Part 2：兩分鐘流利度時間軸公式',
+        desc: '題卡：Describe a skill you learned that took a long time to master。結合麥克風錄音、即時語音轉文字與流利度診斷。',
+        video: {
+          slides: [
+            { tag: 'Part 2 評分關鍵', heading: 'Fluency & Coherence 流利度與連貫性', sub: '寧可放慢語速使用自然語篇標記（Discourse Markers），也不要頻繁停頓發出 "um / uh"' },
+            { tag: '時間軸擴展公式', heading: 'Past Origin → Turning Point → Future Vision', sub: '起步的艱鉅 (40秒) → 突破的里程碑 (45秒) → 未來長遠價值 (35秒)' },
+            { tag: '高分詞彙替換', heading: '告別 "very hard" 與 "very useful"', sub: '改用 daunting（令人卻步的）、perseverance（毅力）、intuitive（得心應手的）' },
+            { tag: '真題模擬錄音', heading: '1 分鐘準備倒數 + 麥克風語音辨識實戰', sub: '口說逐字稿也將自動附在「教師成績回報單」中供老師檢視！' }
+          ],
+          transcript: [
+            {
+              time: '00:25',
+              en: 'When tackling a Part 2 cue card, begin by setting the context: describe why the skill initially seemed <span class="vocab-word" data-word="daunting">daunting</span>.',
+              zh: '處理 Part 2 題卡時，先設定背景：描述為何這項技能起初看起來令人卻步。'
+            },
+            {
+              time: '02:15',
+              en: 'Next, highlight the <span class="vocab-word" data-word="perseverance">perseverance</span> required and recall a specific <span class="vocab-word" data-word="milestone">milestone</span> when your <span class="vocab-word" data-word="proficiency">proficiency</span> noticeably improved.',
+              zh: '接著強調所需的毅力，並回憶一個你的熟練度明顯提升的具體里程碑。'
+            },
+            {
+              time: '04:10',
+              en: 'Explain how the process eventually became <span class="vocab-word" data-word="intuitive">intuitive</span> rather than mechanical.',
+              zh: '解釋這個過程最終如何變得直覺自然，而非機械式操作。'
+            },
+            {
+              time: '05:55',
+              en: 'Wrap up by reflecting on why the journey was deeply <span class="vocab-word" data-word="rewarding">rewarding</span> and how you will apply this skill in the long run.',
+              zh: '最後總結為何這段旅程深具成就感，以及你長遠而言將如何應用這項技能。'
+            }
+          ],
+          checkpoint: {
+            question: '【50% 檢核點】在雅思口說 Part 2 中，若想讓考官感受到 Lexical Resource（詞彙多樣性）達到 Band 7.5+，下列哪種表達最道地？',
+            options: [
+              'A. "It was very very difficult at first, so I practiced every day and now it is very easy."',
+              'B. "Admittedly, the steep learning curve felt quite daunting at first, yet with sustained perseverance, it gradually became second nature."',
+              'C. "I learned this skill because my mother told me it is good for my future job."'
+            ],
+            correctIndex: 1,
+            explanation: '太棒了！steep learning curve、daunting、sustained perseverance 與 second nature 皆為道地高分搭配詞。'
+          }
+        }
+      }
+    };
+
+    // -----------------------------------------------------------
+    // 3. APPLICATION STATE WITH LOCALSTORAGE PERSISTENCE
+    // -----------------------------------------------------------
+    const defaultState = {
+      studentName: '',
+      studentClass: '',
+      currentModule: 'listening',
+      currentStage: 'video',
+      globalSeconds: 120 * 60,
+      globalTimerRunning: false,
+      quizSeconds: 10 * 60,
+      quizTimerRunning: false,
+      videoProgress: 0,
+      videoPlaying: false,
+      checkpointPassed: {
+        listening: false,
+        reading: false,
+        writing: false,
+        speaking: false
+      },
+      completedModules: {
+        listening: false,
+        reading: false,
+        writing: false,
+        speaking: false
+      },
+      scores: {
+        listening: 6.5,
+        reading: 6.5,
+        writing: 6.0,
+        speaking: 6.5
+      },
+      wrongTopics: {
+        listening: [],
+        reading: []
+      },
+      studentResponses: {
+        writingParagraph: '',
+        writingFeedbackSummary: '',
+        speakingTranscript: '',
+        speakingFeedbackSummary: ''
+      },
+      savedVocab: ['mitigate', 'cognitive'],
+      activePopoverWord: null
+    };
+
+    let state = loadStateFromStorage();
+    let globalTimerInterval = null;
+    let quizTimerInterval = null;
+    let videoInterval = null;
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          checkpointPassed: { ...defaultState.checkpointPassed, ...(parsed.checkpointPassed || {}) },
+          completedModules: { ...defaultState.completedModules, ...(parsed.completedModules || {}) },
+          scores: { ...defaultState.scores, ...(parsed.scores || {}) },
+          wrongTopics: { ...defaultState.wrongTopics, ...(parsed.wrongTopics || {}) },
+          studentResponses: { ...defaultState.studentResponses, ...(parsed.studentResponses || {}) },
+          globalTimerRunning: false,
+          quizTimerRunning: false,
+          videoPlaying: false
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 4. INITIALIZATION & NAVIGATION
+    // -----------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Restore student inputs & badges
+      const nameInput = document.getElementById('studentNameInput');
+      const classInput = document.getElementById('studentClassInput');
+      nameInput.value = state.studentName || '';
+      classInput.value = state.studentClass || '';
+
+      nameInput.addEventListener('input', (e) => {
+        state.studentName = e.target.value.trim();
+        saveStateToStorage();
+      });
+      classInput.addEventListener('input', (e) => {
+        state.studentClass = e.target.value.trim();
+        saveStateToStorage();
+      });
+
+      document.getElementById('globalTimerDisplay').textContent = formatTime(state.globalSeconds);
+
+      // Restore completed badges
+      Object.keys(state.completedModules).forEach(modId => {
+        if (state.completedModules[modId]) {
+          const badge = document.getElementById(`badge-${modId}`);
+          if (badge) {
+            badge.textContent = `Band ${state.scores[modId].toFixed(1)}`;
+            badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold';
+          }
+        }
+      });
+
+      initEventListeners();
+      updateVocabUI();
+      renderModule(state.currentModule || 'listening');
+      updateOverallProgress();
+    });
+
+    function initEventListeners() {
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const sidebar = document.getElementById('sidebarNav');
+        sidebar.classList.toggle('-translate-x-full');
+      });
+
+      // Sidebar module navigation
+      document.querySelectorAll('.module-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mod = btn.dataset.module;
+          if (mod === 'dashboard') {
+            showDiagnosticDashboard();
+          } else {
+            renderModule(mod);
+          }
+          // Close mobile sidebar if open
+          document.getElementById('sidebarNav').classList.add('-translate-x-full');
+        });
+      });
+
+      // Stage tabs (Video / Practice / Quiz)
+      document.querySelectorAll('.stage-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchStage(btn.dataset.stage);
+        });
+      });
+
+      // Global 120-min Timer controls
+      document.getElementById('globalTimerToggle').addEventListener('click', toggleGlobalTimer);
+      document.getElementById('globalTimerReset').addEventListener('click', resetGlobalTimer);
+
+      // Video Controls
+      document.getElementById('videoPlayPauseBtn').addEventListener('click', toggleVideoPlay);
+      document.getElementById('videoScrubber').addEventListener('input', (e) => {
+        seekVideo(parseInt(e.target.value, 10));
+      });
+      document.getElementById('triggerCheckpointDemoBtn').addEventListener('click', () => {
+        state.checkpointPassed[state.currentModule] = false;
+        seekVideo(50);
+      });
+
+      // Module Quiz Timer toggle
+      document.getElementById('toggleModuleQuizTimerBtn').addEventListener('click', toggleQuizTimer);
+
+      // Vocab Drawer & Popover
+      document.getElementById('openVocabDrawerBtn').addEventListener('click', openVocabDrawer);
+      document.getElementById('saveVocabBtn').addEventListener('click', () => {
+        if (state.activePopoverWord) {
+          saveWordToBank(state.activePopoverWord);
+          closeVocabPopover();
+        }
+      });
+
+      // Delegate clicks on highlighted vocab words anywhere in document
+      document.addEventListener('click', (e) => {
+        const vocabEl = e.target.closest('.vocab-word');
+        if (vocabEl) {
+          e.stopPropagation();
+          const wordKey = vocabEl.dataset.word;
+          openVocabPopover(wordKey, vocabEl);
+        } else if (!e.target.closest('#vocabPopover')) {
+          closeVocabPopover();
+        }
+      });
+    }
+
+    // -----------------------------------------------------------
+    // 5. TIMERS (GLOBAL 120M & QUIZ 10M)
+    // -----------------------------------------------------------
+    function formatTime(totalSecs) {
+      const m = Math.floor(totalSecs / 60);
+      const s = totalSecs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleGlobalTimer() {
+      const btn = document.getElementById('globalTimerToggle');
+      if (state.globalTimerRunning) {
+        clearInterval(globalTimerInterval);
+        state.globalTimerRunning = false;
+        btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i>繼續';
+      } else {
+        state.globalTimerRunning = true;
+        btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>暫停';
+        globalTimerInterval = setInterval(() => {
+          if (state.globalSeconds > 0) {
+            state.globalSeconds--;
+            document.getElementById('globalTimerDisplay').textContent = formatTime(state.globalSeconds);
+            if (state.globalSeconds % 10 === 0) saveStateToStorage();
+          } else {
+            clearInterval(globalTimerInterval);
+            showToast('120 分鐘衝刺時間到！前往查看診斷報告並複製傳送給老師。');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetGlobalTimer() {
+      clearInterval(globalTimerInterval);
+      state.globalTimerRunning = false;
+      state.globalSeconds = 120 * 60;
+      document.getElementById('globalTimerDisplay').textContent = '120:00';
+      document.getElementById('globalTimerToggle').innerHTML = '<i class="fa-solid fa-play mr-1"></i>開始';
+      saveStateToStorage();
+    }
+
+    function startQuizTimer() {
+      clearInterval(quizTimerInterval);
+      state.quizSeconds = 10 * 60;
+      state.quizTimerRunning = true;
+      document.getElementById('moduleQuizTimer').textContent = '10:00';
+      document.getElementById('toggleModuleQuizTimerBtn').textContent = '暫停';
+      quizTimerInterval = setInterval(() => {
+        if (state.quizSeconds > 0) {
+          state.quizSeconds--;
+          document.getElementById('moduleQuizTimer').textContent = formatTime(state.quizSeconds);
+        } else {
+          clearInterval(quizTimerInterval);
+          showToast('本單元 10 分鐘測驗時間結束！');
+        }
+      }, 1000);
+    }
+
+    function toggleQuizTimer() {
+      const btn = document.getElementById('toggleModuleQuizTimerBtn');
+      if (state.quizTimerRunning) {
+        clearInterval(quizTimerInterval);
+        state.quizTimerRunning = false;
+        btn.textContent = '繼續';
+      } else {
+        state.quizTimerRunning = true;
+        btn.textContent = '暫停';
+        quizTimerInterval = setInterval(() => {
+          if (state.quizSeconds > 0) {
+            state.quizSeconds--;
+            document.getElementById('moduleQuizTimer').textContent = formatTime(state.quizSeconds);
+          }
+        }, 1000);
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 6. MODULE & STAGE RENDERING
+    // -----------------------------------------------------------
+    function renderModule(moduleId) {
+      state.currentModule = moduleId;
+      saveStateToStorage();
+      pauseVideo();
+      clearInterval(quizTimerInterval);
+      document.getElementById('diagnosticDashboardView').classList.add('hidden');
+
+      // Update Sidebar active styling
+      document.querySelectorAll('.module-nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.module === moduleId;
+        if (btn.dataset.module === 'dashboard') return;
+        if (isTarget) {
+          btn.className = 'module-nav-btn w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 bg-indigo-50 border-indigo-200 shadow-sm';
+          btn.querySelector('div.w-9').className = 'w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm';
+        } else {
+          btn.className = 'module-nav-btn w-full text-left p-3 rounded-xl border border-transparent hover:bg-slate-50 transition-all flex items-start gap-3';
+          btn.querySelector('div.w-9').className = 'w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm';
+        }
+      });
+
+      const mod = MODULES[moduleId];
+      document.getElementById('currentSprintBadge').textContent = mod.badge;
+      document.getElementById('currentModuleTitle').textContent = mod.title;
+      document.getElementById('currentModuleDesc').textContent = mod.desc;
+
+      // Setup Video Player
+      setupVideoPlayer(mod);
+      // Setup Practice Section
+      renderPracticeSection(moduleId);
+      // Setup Quiz Section
+      renderQuizSection(moduleId);
+
+      // Default to Stage 1: Video
+      switchStage('video');
+    }
+
+    function switchStage(stageName) {
+      state.currentStage = stageName;
+      if (stageName !== 'video') pauseVideo();
+      if (stageName === 'quiz') {
+        startQuizTimer();
+      } else {
+        clearInterval(quizTimerInterval);
+      }
+
+      // Update tabs
+      document.querySelectorAll('.stage-tab-btn').forEach(btn => {
+        if (btn.dataset.stage === stageName) {
+          btn.className = 'stage-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm transition';
+        } else {
+          btn.className = 'stage-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+
+      // Toggle panels
+      document.querySelectorAll('.stage-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`stage-${stageName}`).classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------
+    // 7. INTERACTIVE VIDEO & MID-VIDEO CHECKPOINT
+    // -----------------------------------------------------------
+    function setupVideoPlayer(mod) {
+      state.videoProgress = 0;
+      document.getElementById('videoScrubber').value = 0;
+      document.getElementById('videoCurrentTime').textContent = '00:00';
+      document.getElementById('videoCheckpointOverlay').classList.add('hidden');
+
+      const pill = document.getElementById('checkpointStatusPill');
+      if (state.checkpointPassed[mod.id]) {
+        pill.innerHTML = '<i class="fa-solid fa-unlock mr-1"></i>檢核點已通過';
+        pill.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px]';
+      } else {
+        pill.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>50% 處設有關卡';
+        pill.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px]';
+      }
+
+      // Render Transcript List
+      const listEl = document.getElementById('videoTranscriptList');
+      listEl.innerHTML = mod.video.transcript.map((item, idx) => `
+        <div onclick="seekVideo(${idx * 25})" class="p-3 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/40 cursor-pointer transition">
+          <div class="flex items-center justify-between text-[11px] font-mono text-indigo-600 font-bold mb-1">
+            <span><i class="fa-solid fa-play text-[9px] mr-1"></i>${item.time}</span>
+            <span class="text-slate-400">點擊跳轉</span>
+          </div>
+          <p class="text-slate-800 font-medium leading-relaxed">${item.en}</p>
+          <p class="text-slate-500 text-xs mt-1">${item.zh}</p>
+        </div>
+      `).join('');
+
+      updateVideoSlideByProgress(0);
+    }
+
+    function toggleVideoPlay() {
+      if (state.videoPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    }
+
+    function playVideo() {
+      if (!document.getElementById('videoCheckpointOverlay').classList.contains('hidden')) return;
+      state.videoPlaying = true;
+      document.getElementById('videoPlayPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+      videoInterval = setInterval(() => {
+        if (state.videoProgress < 100) {
+          seekVideo(state.videoProgress + 2);
+        } else {
+          pauseVideo();
+          showToast('核心影片播放完畢！建議前往「互動練習」鞏固記憶。');
+        }
+      }, 450);
+    }
+
+    function pauseVideo() {
+      state.videoPlaying = false;
+      clearInterval(videoInterval);
+      document.getElementById('videoPlayPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
+    }
+
+    function seekVideo(percent) {
+      const mod = MODULES[state.currentModule];
+      // Check mandatory 50% checkpoint
+      if (percent >= 50 && !state.checkpointPassed[mod.id]) {
+        state.videoProgress = 50;
+        document.getElementById('videoScrubber').value = 50;
+        updateVideoSlideByProgress(50);
+        pauseVideo();
+        showMidVideoCheckpoint(mod);
+        return;
+      }
+
+      state.videoProgress = Math.min(100, Math.max(0, percent));
+      document.getElementById('videoScrubber').value = state.videoProgress;
+      updateVideoSlideByProgress(state.videoProgress);
+    }
+
+    function updateVideoSlideByProgress(percent) {
+      const mod = MODULES[state.currentModule];
+      const totalSecs = Math.floor((percent / 100) * 420); // 7 mins = 420s
+      document.getElementById('videoCurrentTime').textContent = formatTime(totalSecs);
+
+      const idx = Math.min(3, Math.floor(percent / 25));
+      document.getElementById('videoChapterIndicator').textContent = `章節 ${idx + 1} / 4`;
+
+      const slide = mod.video.slides[idx];
+      document.getElementById('videoSlideContent').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold tracking-wide">
+          ${slide.tag}
+        </span>
+        <h3 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">${slide.heading}</h3>
+        <p class="text-indigo-200 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">${slide.sub}</p>
+      `;
+
+      const sub = mod.video.transcript[idx];
+      document.getElementById('videoSubEn').innerHTML = sub.en;
+      document.getElementById('videoSubZh').textContent = sub.zh;
+    }
+
+    function showMidVideoCheckpoint(mod) {
+      const overlay = document.getElementById('videoCheckpointOverlay');
+      const cp = mod.video.checkpoint;
+      document.getElementById('checkpointQuestion').textContent = cp.question;
+      const fb = document.getElementById('checkpointFeedback');
+      fb.classList.add('hidden');
+
+      document.getElementById('checkpointOptions').innerHTML = cp.options.map((opt, idx) => `
+        <button onclick="answerCheckpoint(${idx})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-xs sm:text-sm font-medium transition">
+          ${opt}
+        </button>
+      `).join('');
+
+      overlay.classList.remove('hidden');
+    }
+
+    window.answerCheckpoint = function(selectedIdx) {
+      const mod = MODULES[state.currentModule];
+      const cp = mod.video.checkpoint;
+      const fb = document.getElementById('checkpointFeedback');
+      fb.classList.remove('hidden');
+
+      if (selectedIdx === cp.correctIndex) {
+        state.checkpointPassed[mod.id] = true;
+        saveStateToStorage();
+        fb.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>${cp.explanation}`;
+        
+        const pill = document.getElementById('checkpointStatusPill');
+        pill.innerHTML = '<i class="fa-solid fa-unlock mr-1"></i>檢核點已通過';
+        pill.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px]';
+
+        setTimeout(() => {
+          document.getElementById('videoCheckpointOverlay').classList.add('hidden');
+          playVideo();
+        }, 1400);
+      } else {
+        fb.className = 'text-xs font-semibold p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+        fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i>觀念還差一點點！請再思考轉折詞與原文依據後重試。';
+      }
+    };
+
+    // -----------------------------------------------------------
+    // 8. INTERACTIVE PRACTICE SECTION (AUTHENTIC EXAM MECHANICS)
+    // -----------------------------------------------------------
+    function renderPracticeSection(moduleId) {
+      const container = document.getElementById('practiceDynamicContainer');
+
+      if (moduleId === 'listening') {
+        // MECHANIC 1: 6-Pair Academic Paraphrase Matching + Part 4 Audio Note-Completion Dictation
+        container.innerHTML = `
+          <div class="space-y-7">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">互動鷹架 01 • 劍橋聽力 Part 4 學術同義改寫配對 (6 組)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">點擊左側「試卷題幹詞」，配對右側「講座音檔學術同義表達」</h3>
+              <p class="text-xs text-slate-500 mt-0.5">已配對：<span id="pairProgressText" class="font-bold text-indigo-600">0 / 6</span> 組</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="paraphraseGrid">
+              <div class="space-y-2" id="leftTerms">
+                <button data-pair="1" onclick="selectPairItem('left', 1, this)" class="pair-left w-full p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>1. limited farmland</span>
+                  <span class="text-[11px] text-slate-400">題幹關鍵字</span>
+                </button>
+                <button data-pair="2" onclick="selectPairItem('left', 2, this)" class="pair-left w-full p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>2. convert old warehouses</span>
+                  <span class="text-[11px] text-slate-400">題幹關鍵字</span>
+                </button>
+                <button data-pair="3" onclick="selectPairItem('left', 3, this)" class="pair-left w-full p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>3. reduce supply risks</span>
+                  <span class="text-[11px] text-slate-400">題幹關鍵字</span>
+                </button>
+                <button data-pair="4" onclick="selectPairItem('left', 4, this)" class="pair-left w-full p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>4. rapid spread of technology</span>
+                  <span class="text-[11px] text-slate-400">題幹關鍵字</span>
+                </button>
+                <button data-pair="5" onclick="selectPairItem('left', 5, this)" class="pair-left w-full p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>5. higher food output</span>
+                  <span class="text-[11px] text-slate-400">題幹關鍵字</span>
+                </button>
+                <button data-pair="6" onclick="selectPairItem('left', 6, this)" class="pair-left w-full p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>6. never seen before</span>
+                  <span class="text-[11px] text-slate-400">題幹關鍵字</span>
+                </button>
+              </div>
+
+              <div class="space-y-2" id="rightTerms">
+                <button data-pair="4" onclick="selectPairItem('right', 4, this)" class="pair-right w-full p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>proliferation of LED systems</span>
+                  <span class="text-[11px] text-amber-600">講座原音</span>
+                </button>
+                <button data-pair="1" onclick="selectPairItem('right', 1, this)" class="pair-right w-full p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>scarcity of arable terrain</span>
+                  <span class="text-[11px] text-amber-600">講座原音</span>
+                </button>
+                <button data-pair="6" onclick="selectPairItem('right', 6, this)" class="pair-right w-full p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>unprecedented urbanization</span>
+                  <span class="text-[11px] text-amber-600">講座原音</span>
+                </button>
+                <button data-pair="2" onclick="selectPairItem('right', 2, this)" class="pair-right w-full p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>retrofit vacant industrial buildings</span>
+                  <span class="text-[11px] text-amber-600">講座原音</span>
+                </button>
+                <button data-pair="5" onclick="selectPairItem('right', 5, this)" class="pair-right w-full p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>elevated annual crop yield</span>
+                  <span class="text-[11px] text-amber-600">講座原音</span>
+                </button>
+                <button data-pair="3" onclick="selectPairItem('right', 3, this)" class="pair-right w-full p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 text-left font-bold text-xs sm:text-sm transition flex justify-between items-center">
+                  <span>mitigate supply chain vulnerabilities</span>
+                  <span class="text-[11px] text-amber-600">講座原音</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Part 4 Note-Completion Dictation with Web Speech API -->
+            <div class="p-5 rounded-xl bg-slate-900 text-white space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Part 4 Note-Completion Dictation (NO MORE THAN TWO WORDS)</span>
+                  <h4 class="font-bold text-sm sm:text-base mt-0.5">點擊播放模擬講座音檔，完成 4 格筆記填空</h4>
+                </div>
+                <button onclick="playListeningDictationAudio()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition flex items-center gap-2">
+                  <i class="fa-solid fa-volume-high"></i>
+                  <span>播放 Part 4 講座音檔</span>
+                </button>
+              </div>
+
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 space-y-3 text-xs sm:text-sm leading-relaxed text-slate-200">
+                <div class="font-bold text-indigo-300 border-b border-slate-700 pb-1.5">LECTURE NOTES: URBAN VERTICAL FARMING</div>
+                <p>• Shortage of <input id="lBlank1" type="text" placeholder="(1)" class="mx-1 px-2.5 py-1 rounded bg-slate-950 border border-slate-600 text-amber-300 font-bold w-32 text-center" /> terrain drives cities to adopt indoor agriculture.</p>
+                <p>• Stacked aeroponic trays significantly boost annual crop <input id="lBlank2" type="text" placeholder="(2)" class="mx-1 px-2.5 py-1 rounded bg-slate-950 border border-slate-600 text-amber-300 font-bold w-32 text-center" />.</p>
+                <p>• Closed-loop systems prevent water loss caused by <input id="lBlank3" type="text" placeholder="(3)" class="mx-1 px-2.5 py-1 rounded bg-slate-950 border border-slate-600 text-amber-300 font-bold w-36 text-center" />.</p>
+                <p>• Municipalities often <input id="lBlank4" type="text" placeholder="(4)" class="mx-1 px-2.5 py-1 rounded bg-slate-950 border border-slate-600 text-amber-300 font-bold w-32 text-center" /> disused industrial buildings to save construction costs.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="checkListeningBlanksAll()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                  核對 4 題聽寫答案
+                </button>
+                <span id="listeningBlankFeedback" class="text-xs font-bold"></span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (moduleId === 'reading') {
+        // MECHANIC 2: 4-Paragraph Academic Passage with Evidence Sentence Locking across 4 T/F/NG statements
+        const passageHtml = MODULES.reading.passageParagraphs.map(p => `
+          <div class="space-y-1">
+            <span class="text-[11px] font-extrabold text-indigo-600 uppercase tracking-wider">${p.label}</span>
+            <p class="leading-relaxed text-slate-800 text-xs sm:text-sm">
+              ${p.sentences.map(s => `<span class="passage-sentence" data-sent="${s.id}" onclick="clickPassageSentence('${s.id}', this)">${s.text}</span>`).join(' ')}
+            </p>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">互動鷹架 02 • 劍橋學術長文證據句鎖定訓練 (4 題連貫)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">先在左側文章點擊「支持該題的證據句」（若原文未提及則點「原文無直接證據」），右側選項才會解鎖！</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Full 4-Paragraph Passage -->
+              <div class="lg:col-span-7 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3.5 max-h-[520px] overflow-y-auto">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">
+                  The Cognitive Impact of Digital Multitasking and Attention Fragmentation
+                </div>
+                ${passageHtml}
+              </div>
+
+              <!-- 4-Question Interactive Evidence Locking Panel -->
+              <div class="lg:col-span-5 bg-white p-5 rounded-xl border-2 border-slate-200 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span id="readingDrillCounter" class="text-xs font-extrabold text-indigo-600">練習題 1 / 4</span>
+                    <span id="readingLockBadge" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">
+                      <i class="fa-solid fa-lock mr-1"></i>請先在左側點擊證據句
+                    </span>
+                  </div>
+
+                  <p id="readingDrillStatement" class="font-bold text-sm text-slate-900 bg-slate-50 p-3.5 rounded-xl border border-slate-200 leading-relaxed">
+                    載入題幹中...
+                  </p>
+
+                  <button onclick="clickNoEvidenceButton()" class="w-full py-2 px-3 rounded-xl border border-dashed border-amber-400 bg-amber-50/70 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">
+                    <i class="fa-solid fa-magnifying-glass-minus mr-1"></i>若判斷為 NOT GIVEN：點擊此處宣告「原文無直接比較/證據」
+                  </button>
+
+                  <div id="evidenceLockStatus" class="text-xs font-semibold text-slate-600 bg-slate-100 p-2.5 rounded-lg">
+                    提示：在左側文章點擊對應句子，系統將自動驗證定位是否精準。
+                  </div>
+
+                  <div id="readingLockedOptions" class="grid grid-cols-3 gap-2 opacity-40 pointer-events-none transition-opacity pt-1">
+                    <button onclick="answerLockedReading('TRUE')" class="p-2.5 rounded-xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-xs font-extrabold text-center">TRUE</button>
+                    <button onclick="answerLockedReading('FALSE')" class="p-2.5 rounded-xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-xs font-extrabold text-center">FALSE</button>
+                    <button onclick="answerLockedReading('NOT GIVEN')" class="p-2.5 rounded-xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-xs font-extrabold text-center">NOT GIVEN</button>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div id="readingLockedFeedback" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+                  <button id="nextReadingDrillBtn" onclick="nextReadingDrill()" class="hidden w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                    下一題證據鎖定訓練 <i class="fa-solid fa-arrow-right ml-1"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        initReadingDrills();
+      } else if (moduleId === 'writing') {
+        // MECHANIC 3: 3-Sentence Academic Upgrade Builder
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">互動鷹架 03 • Task 2 學術句型三階段升級器 (Band 5.5 → Band 8.0)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">點擊高分學術詞塊，將 3 個口語化句子改寫為名詞化與從句結構</h3>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Drill 1 -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-rose-600">句型 1（因果推演升級）原始句："If universities only teach theory, graduates cannot find jobs easily."</div>
+                <p class="text-xs sm:text-sm text-slate-900 font-medium leading-loose">
+                  "An <span id="wSlot1" class="px-2.5 py-0.5 rounded bg-white border border-dashed border-indigo-400 text-indigo-700 font-bold">[ 點選主語名詞化 ]</span> may inadvertently 
+                  <span id="wSlot2" class="px-2.5 py-0.5 rounded bg-white border border-dashed border-indigo-400 text-indigo-700 font-bold">[ 點選高分動詞搭配 ]</span>."
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="fillWritingDrillSlot('wSlot1', 'exclusively theoretical curriculum')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 text-xs font-bold">exclusively theoretical curriculum</button>
+                  <button onclick="fillWritingDrillSlot('wSlot2', 'exacerbate graduate unemployment')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 text-xs font-bold">exacerbate graduate unemployment</button>
+                </div>
+              </div>
+
+              <!-- Drill 2 -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-rose-600">句型 2（實例佐證升級）原始句："Doing internships gives students real work skills before they finish school."</div>
+                <p class="text-xs sm:text-sm text-slate-900 font-medium leading-loose">
+                  "Incorporating <span id="wSlot3" class="px-2.5 py-0.5 rounded bg-white border border-dashed border-indigo-400 text-indigo-700 font-bold">[ 點選實習搭配詞 ]</span> equips undergraduates with 
+                  <span id="wSlot4" class="px-2.5 py-0.5 rounded bg-white border border-dashed border-indigo-400 text-indigo-700 font-bold">[ 點選形容詞+名詞 ]</span> prior to entering the workforce."
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="fillWritingDrillSlot('wSlot3', 'mandatory industry placements')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 text-xs font-bold">mandatory industry placements</button>
+                  <button onclick="fillWritingDrillSlot('wSlot4', 'tangible vocational competencies')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 text-xs font-bold">tangible vocational competencies</button>
+                </div>
+              </div>
+
+              <!-- Drill 3 -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-rose-600">句型 3（讓步平衡升級）原始句："Even though job skills are important, thinking skills are also needed."</div>
+                <p class="text-xs sm:text-sm text-slate-900 font-medium leading-loose">
+                  "While vocational training bridges <span id="wSlot5" class="px-2.5 py-0.5 rounded bg-white border border-dashed border-indigo-400 text-indigo-700 font-bold">[ 點選差距詞彙 ]</span>, critical inquiry remains an 
+                  <span id="wSlot6" class="px-2.5 py-0.5 rounded bg-white border border-dashed border-indigo-400 text-indigo-700 font-bold">[ 點選核心形容詞 ]</span> asset."
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="fillWritingDrillSlot('wSlot5', 'skill disparities')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 text-xs font-bold">skill disparities</button>
+                  <button onclick="fillWritingDrillSlot('wSlot6', 'indispensable intellectual')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 text-xs font-bold">indispensable intellectual</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (moduleId === 'speaking') {
+        // MECHANIC 4: Part 2 1-Minute Cue Card Mind-Map + Native Shadowing
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">互動鷹架 04 • Part 2 一分鐘心智圖與英式連音跟讀</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">Cue Card: Describe a skill you learned that took a long time to master</h3>
+              <p class="text-xs text-slate-500 mt-0.5">填寫三段式時間軸筆記（系統自動保存），並點擊聆聽母語者語調重音示範。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="text-xs font-extrabold text-indigo-600">1. PAST ORIGIN 起步與艱鉅 (40秒)</div>
+                <p class="text-xs text-slate-500">何時開始？為何令人卻步 (daunting)？</p>
+                <input id="spNote1" type="text" value="Touch typing / daunting at first / looked at keys" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800" />
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="text-xs font-extrabold text-emerald-600">2. TURNING POINT 突破里程碑 (45秒)</div>
+                <p class="text-xs text-slate-500">如何透過毅力達到熟練 (proficiency)？</p>
+                <input id="spNote2" type="text" value="Daily perseverance / milestone: 80 WPM / intuitive" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800" />
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="text-xs font-extrabold text-amber-600">3. FUTURE VISION 長遠啟發 (35秒)</div>
+                <p class="text-xs text-slate-500">為何深具成就感 (rewarding) 與未來價值？</p>
+                <input id="spNote3" type="text" value="Deeply rewarding / invaluable for academic writing" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800" />
+              </div>
+            </div>
+
+            <!-- Native Shadowing Guide -->
+            <div class="p-5 rounded-xl bg-slate-900 text-white space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-400"><i class="fa-solid fa-volume-high mr-1.5"></i>Band 8.0 語調與語篇標記跟讀示範（黃字請加重語氣並微停頓）</span>
+                <button onclick="speakShadowingSample()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition">
+                  <i class="fa-solid fa-play mr-1"></i>播放英式母語示範
+                </button>
+              </div>
+              <p class="text-sm sm:text-base leading-relaxed text-slate-200">
+                "<strong class="text-amber-300 underline">Admittedly</strong>, / mastering blind touch-typing felt <strong class="text-amber-300 underline">rather daunting</strong> at the outset. / However, / with <strong class="text-amber-300 underline">sustained perseverance</strong>, / I reached a major <strong class="text-amber-300 underline">milestone</strong> where the entire process became <strong class="text-amber-300 underline">completely intuitive</strong>. / <strong class="text-amber-300 underline">Looking back</strong>, / it has proved <strong class="text-amber-300 underline">deeply rewarding</strong> for my academic productivity."
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Listening Practice Helpers
+    let selectedLeftPair = null;
+    let matchedPairsCount = 0;
+
+    window.selectPairItem = function(side, pairId, btnEl) {
+      if (btnEl.classList.contains('bg-emerald-100')) return;
+
+      if (side === 'left') {
+        document.querySelectorAll('.pair-left').forEach(b => b.classList.remove('border-indigo-600', 'bg-indigo-50'));
+        btnEl.classList.add('border-indigo-600', 'bg-indigo-50');
+        selectedLeftPair = { id: pairId, el: btnEl };
+      } else if (side === 'right' && selectedLeftPair) {
+        if (selectedLeftPair.id === pairId) {
+          [selectedLeftPair.el, btnEl].forEach(el => {
+            el.className = 'w-full p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 text-left font-bold text-xs sm:text-sm flex justify-between items-center';
+          });
+          selectedLeftPair = null;
+          matchedPairsCount++;
+          const prog = document.getElementById('pairProgressText');
+          if (prog) prog.textContent = `${matchedPairsCount} / 6`;
+          if (matchedPairsCount >= 6) {
+            showToast('太棒了！全部 6 組劍橋聽力學術同義改寫皆已配對成功！');
+            matchedPairsCount = 0;
+          }
+        } else {
+          showToast('配對不正確，請再比對一次試卷關鍵字與原音替換詞！');
+          selectedLeftPair.el.classList.remove('border-indigo-600', 'bg-indigo-50');
+          selectedLeftPair = null;
+        }
+      }
+    };
+
+    window.playListeningDictationAudio = function() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const script = "Good morning everyone. Today we examine urban vertical farming. As cities expand, a growing scarcity of arable terrain has forced agronomists to rethink food production. By stacking aeroponic trays indoors, operators achieve a dramatically higher annual crop yield. Unlike open fields that lose water through evaporation, closed hydroponic loops recycle almost all moisture. Furthermore, to keep costs low, many cities retrofit disused industrial buildings rather than constructing new towers.";
+        const utterance = new SpeechSynthesisUtterance(script);
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.92;
+        window.speechSynthesis.speak(utterance);
+        showToast('正在播放 Part 4 講座音檔（請聆聽並填入 4 個空格）...');
+      } else {
+        showToast('瀏覽器不支援語音播放，請依據講座主題詞彙填寫 4 個空格。');
+      }
+    };
+
+    window.checkListeningBlanksAll = function() {
+      const b1 = document.getElementById('lBlank1').value.trim().toLowerCase();
+      const b2 = document.getElementById('lBlank2').value.trim().toLowerCase();
+      const b3 = document.getElementById('lBlank3').value.trim().toLowerCase();
+      const b4 = document.getElementById('lBlank4').value.trim().toLowerCase();
+
+      let score = 0;
+      if (b1 === 'arable') score++;
+      if (b2 === 'yield' || b2 === 'yields') score++;
+      if (b3 === 'evaporation') score++;
+      if (b4 === 'retrofit') score++;
+
+      const fb = document.getElementById('listeningBlankFeedback');
+      if (score === 4) {
+        fb.className = 'text-xs font-bold text-emerald-400';
+        fb.textContent = '✓ 4/4 全對！(1) arable (2) yield (3) evaporation (4) retrofit';
+      } else {
+        fb.className = 'text-xs font-bold text-amber-300';
+        fb.textContent = `答對 ${score}/4 題。標準答案：(1) arable (2) yield (3) evaporation (4) retrofit`;
+      }
+    };
+
+    // Reading Practice Helpers (4 Sequential Evidence-Locking Drills)
+    const READING_DRILLS = [
+      {
+        statement: '1. Switching between digital tasks requires measurable energy and mental effort from the human brain.',
+        targetSent: 's3',
+        answer: 'TRUE',
+        explain: 'Paragraph A 第 3 句明確指出 task-switching incurs a measurable metabolic and cognitive cost，與題幹完全相符（TRUE）。'
+      },
+      {
+        statement: '2. People immediately regain 100% of their concentration as soon as they close a pop-up message.',
+        targetSent: 's4',
+        answer: 'FALSE',
+        explain: 'Paragraph B 第 1 句指出平均需要 23 分 15 秒才能完全恢復深度專注（23 minutes and 15 seconds to fully regain deep focus），與題幹「立刻恢復」矛盾（FALSE）。'
+      },
+      {
+        statement: '3. Multitasking reduces working-memory capacity more severely in older adults than in teenagers.',
+        targetSent: 'NONE',
+        answer: 'NOT GIVEN',
+        explain: '原文完全未比較「年長者」與「青少年」的記憶力衰退差異，屬於未提及資訊（NOT GIVEN）。'
+      },
+      {
+        statement: '4. Taking screen-free breaks helps prefrontal brain circuits restore exhausted attention reserves.',
+        targetSent: 's10',
+        answer: 'TRUE',
+        explain: 'Paragraph D 末句明確說明 screen-free breaks allows prefrontal neural circuits to replenish depleted attentional reserves（TRUE）。'
+      }
+    ];
+    let currentReadingDrillIdx = 0;
+    let readingDrillUnlocked = false;
+
+    function initReadingDrills() {
+      currentReadingDrillIdx = 0;
+      loadReadingDrill(0);
+    }
+
+    function loadReadingDrill(idx) {
+      readingDrillUnlocked = false;
+      const drill = READING_DRILLS[idx];
+      document.getElementById('readingDrillCounter').textContent = `練習題 ${idx + 1} / ${READING_DRILLS.length}`;
+      document.getElementById('readingDrillStatement').textContent = drill.statement;
+
+      const badge = document.getElementById('readingLockBadge');
+      badge.className = 'px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold';
+      badge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>請先在左側點擊證據句';
+
+      const opts = document.getElementById('readingLockedOptions');
+      opts.classList.add('opacity-40', 'pointer-events-none');
+
+      document.getElementById('readingLockedFeedback').classList.add('hidden');
+      document.getElementById('nextReadingDrillBtn').classList.add('hidden');
+      document.getElementById('evidenceLockStatus').className = 'text-xs font-semibold text-slate-600 bg-slate-100 p-2.5 rounded-lg';
+      document.getElementById('evidenceLockStatus').textContent = '提示：在左側文章點擊對應句子，或點擊上方「原文無直接證據」按鈕。';
+
+      document.querySelectorAll('.passage-sentence').forEach(el => {
+        el.classList.remove('locked-correct', 'locked-wrong');
+      });
+    }
+
+    function unlockReadingOptions(msg) {
+      readingDrillUnlocked = true;
+      const badge = document.getElementById('readingLockBadge');
+      badge.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-bold';
+      badge.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i>已解鎖作答';
+
+      const opts = document.getElementById('readingLockedOptions');
+      opts.classList.remove('opacity-40', 'pointer-events-none');
+
+      const status = document.getElementById('evidenceLockStatus');
+      status.className = 'text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg';
+      status.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>${msg}`;
+    }
+
+    window.clickPassageSentence = function(sentId, el) {
+      const drill = READING_DRILLS[currentReadingDrillIdx];
+      if (drill.targetSent === sentId) {
+        el.classList.add('locked-correct');
+        unlockReadingOptions('成功鎖定原文證據句！請在下方選擇 TRUE / FALSE / NOT GIVEN。');
+      } else {
+        el.classList.add('locked-wrong');
+        setTimeout(() => el.classList.remove('locked-wrong'), 450);
+        const status = document.getElementById('evidenceLockStatus');
+        status.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-lg';
+        status.innerHTML = drill.targetSent === 'NONE'
+          ? '<i class="fa-solid fa-circle-exclamation mr-1"></i>文章中找不到這個比較依據喔！請點擊上方的「原文無直接比較/證據」按鈕。'
+          : '<i class="fa-solid fa-circle-xmark mr-1"></i>這句話不是該題的直接證據，請再掃描關鍵詞定位！';
+      }
+    };
+
+    window.clickNoEvidenceButton = function() {
+      const drill = READING_DRILLS[currentReadingDrillIdx];
+      if (drill.targetSent === 'NONE') {
+        unlockReadingOptions('判斷精準！原文確實沒有此項比較資訊，請選擇對應答案。');
+      } else {
+        const status = document.getElementById('evidenceLockStatus');
+        status.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-lg';
+        status.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i>原文其實有提到相關線索喔！請回到左側文章尋找對應句子。';
+      }
+    };
+
+    window.answerLockedReading = function(choice) {
+      if (!readingDrillUnlocked) return;
+      const drill = READING_DRILLS[currentReadingDrillIdx];
+      const fb = document.getElementById('readingLockedFeedback');
+      fb.classList.remove('hidden');
+
+      if (choice === drill.answer) {
+        fb.className = 'text-xs font-bold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.textContent = `✓ 正確！${drill.explain}`;
+        if (currentReadingDrillIdx < READING_DRILLS.length - 1) {
+          document.getElementById('nextReadingDrillBtn').classList.remove('hidden');
+        } else {
+          showToast('太棒了！全部 4 題證據句鎖定訓練已完成！');
+        }
+      } else {
+        fb.className = 'text-xs font-bold p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+        fb.textContent = '✗ 再核對一次綠色證據句與題幹的邏輯關係！';
+      }
+    };
+
+    window.nextReadingDrill = function() {
+      if (currentReadingDrillIdx < READING_DRILLS.length - 1) {
+        currentReadingDrillIdx++;
+        loadReadingDrill(currentReadingDrillIdx);
+      }
+    };
+
+    window.fillWritingDrillSlot = function(slotId, phrase) {
+      const el = document.getElementById(slotId);
+      if (el) {
+        el.textContent = phrase;
+        el.className = 'px-2.5 py-0.5 rounded bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold';
+        showToast(`已填入高分學術詞塊：${phrase}`);
+      }
+    };
+
+    window.speakShadowingSample = function() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(
+          "Admittedly, mastering blind touch-typing felt rather daunting at the outset. However, with sustained perseverance, I reached a major milestone where the entire process became completely intuitive. Looking back, it has proved deeply rewarding for my academic productivity."
+        );
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.92;
+        window.speechSynthesis.speak(utterance);
+        showToast('正在播放英式母語跟讀示範...');
+      } else {
+        showToast('您的瀏覽器不支援語音合成，請依照黃色重音標記朗讀！');
+      }
+    };
+
+    // -----------------------------------------------------------
+    // 9. TIMED MINI-QUIZ, REAL SPEECH RECOGNITION & AI GRADING
+    // -----------------------------------------------------------
+    function renderQuizSection(moduleId) {
+      const container = document.getElementById('quizDynamicContainer');
+      const heading = document.getElementById('quizModuleHeading');
+
+      if (moduleId === 'listening' || moduleId === 'reading') {
+        heading.textContent = moduleId === 'listening'
+          ? '聽力 Part 4 實戰限時小測（6 題劍橋學術選擇題）'
+          : '閱讀 Academic 實戰限時小測（6 題混合題型）';
+        const questions = MODULES[moduleId].quiz;
+
+        container.innerHTML = `
+          <div class="space-y-5">
+            ${questions.map((item, qIdx) => `
+              <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <p class="font-bold text-sm sm:text-base text-slate-900">${item.q}</p>
+                <div class="space-y-2">
+                  ${item.options.map((opt, oIdx) => `
+                    <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 cursor-pointer text-xs sm:text-sm">
+                      <input type="radio" name="q_${moduleId}_${qIdx}" value="${oIdx}" class="w-4 h-4 text-indigo-600" />
+                      <span>${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div id="explain_${moduleId}_${qIdx}" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+              </div>
+            `).join('')}
+
+            <button onclick="gradeObjectiveQuiz('${moduleId}')" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+              提交測驗並更新診斷報告
+            </button>
+          </div>
+        `;
+      } else if (moduleId === 'writing') {
+        heading.textContent = '寫作 Task 2 限時實戰：撰寫 1 個 PEEL 主體段（目標 110–140 字）';
+        const savedDraft = state.studentResponses.writingParagraph ||
+          "Some critics contend that universities should focus exclusively on theoretical scholarship; however, integrating practical vocational training is indispensable for modern graduates. This is primarily because an overly abstract curriculum can exacerbate youth unemployment and widen the disparity between academic degrees and workplace expectations. For instance, engineering and business faculties that incorporate mandatory industry placements equip undergraduates with tangible problem-solving competencies prior to graduation. Consequently, students transition into their careers with greater professional autonomy and adaptability. Therefore, higher education achieves its greatest societal value when rigorous academic inquiry is balanced with practical skill development.";
+
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-sm">
+              <div class="font-bold text-indigo-900">Cambridge IELTS Writing Task 2 Prompt：</div>
+              <p class="text-slate-700 mt-1">
+                "Some people argue that universities should focus purely on academic subjects rather than practical job skills. To what extent do you agree or disagree?" (Write one complete PEEL body paragraph of 110–140 words.)
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                <span class="font-bold text-slate-600">建議融入學術詞彙：<span class="text-amber-600">exacerbate, indispensable, foster, autonomy, disparity, tangible</span></span>
+                <span class="font-mono font-bold text-indigo-600">即時字數：<span id="writingWordCount">0</span> words (目標 110–140)</span>
+              </div>
+              <textarea id="writingEssayInput" rows="7" oninput="updateWritingWordCount()" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm leading-relaxed" placeholder="在此輸入您的 PEEL 主體段（將自動存入教師成績回報單）...">${savedDraft}</textarea>
+            </div>
+
+            <button onclick="gradeWritingAI()" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>提交 AI 雅思考官四維批改並存入成績單</span>
+            </button>
+
+            <div id="writingAIResult" class="hidden p-5 rounded-2xl bg-slate-900 text-white space-y-4"></div>
+          </div>
+        `;
+        updateWritingWordCount();
+      } else if (moduleId === 'speaking') {
+        heading.textContent = '口說 Part 2 兩分鐘模擬測驗（支援 1 分鐘準備倒數與即時語音轉文字）';
+        const savedTranscript = state.studentResponses.speakingTranscript ||
+          "Admittedly, a skill that took me quite a long time to master was blind touch-typing. When I first started practicing in high school, the steep learning curve felt rather daunting, and I constantly had to glance down at the keyboard. However, through sustained daily perseverance, I eventually hit a major milestone where my typing speed exceeded eighty words per minute without looking. Looking back, this proficiency has become completely intuitive and proved deeply rewarding for writing university essays under strict deadlines. In the long run, it will remain an invaluable asset in my future career.";
+
+        container.innerHTML = `
+          <div class="space-y-6">
+            <!-- 1-Min Prep Countdown + Mic Controls -->
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <button id="recordSpeakingBtn" onclick="toggleSpeakingRecording()" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center text-xl shadow-lg transition shrink-0">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div>
+                  <div id="recordingStatusTitle" class="font-extrabold text-slate-900 text-base">點擊麥克風開始口說錄音（支援即時語音轉文字）</div>
+                  <div id="recordingSubText" class="text-xs text-slate-500">若無麥克風或瀏覽器未授權，可直接在下方文字框輸入或編輯口說稿進行診斷</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick="startSpeakingPrepTimer()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                  <i class="fa-solid fa-hourglass-start mr-1"></i>1分鐘準備倒數 (<span id="spPrepCountdown">60</span>s)
+                </button>
+                <!-- Animated Waveform -->
+                <div id="speakingWaveform" class="hidden flex items-center gap-1 h-8 px-3">
+                  <div class="wave-bar w-1.5 bg-rose-500 rounded-full"></div>
+                  <div class="wave-bar w-1.5 bg-amber-500 rounded-full"></div>
+                  <div class="wave-bar w-1.5 bg-indigo-500 rounded-full"></div>
+                  <div class="wave-bar w-1.5 bg-emerald-500 rounded-full"></div>
+                  <div class="wave-bar w-1.5 bg-rose-500 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Speech-to-Text / Editable Transcript -->
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-slate-600">口說即時轉錄逐字稿（此內容將完整匯入教師成績回報單）：</label>
+              <textarea id="speakingTranscriptInput" rows="5" class="w-full p-3.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm text-slate-700 leading-relaxed">${savedTranscript}</textarea>
+            </div>
+
+            <button onclick="analyzeSpeakingAI()" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>完成測驗並生成口說 AI 診斷報告</span>
+            </button>
+
+            <div id="speakingAIResult" class="hidden p-5 rounded-2xl bg-slate-900 text-white space-y-4"></div>
+          </div>
+        `;
+      }
+    }
+
+    window.gradeObjectiveQuiz = function(moduleId) {
+      const questions = MODULES[moduleId].quiz;
+      let correctCount = 0;
+      const missedList = [];
+
+      questions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q_${moduleId}_${idx}"]:checked`);
+        const expEl = document.getElementById(`explain_${moduleId}_${idx}`);
+        expEl.classList.remove('hidden');
+
+        if (selected && parseInt(selected.value, 10) === item.answer) {
+          correctCount++;
+          expEl.className = 'text-xs font-semibold p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200';
+          expEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>答對！${item.explain}`;
+        } else {
+          missedList.push(`Q${idx + 1}`);
+          expEl.className = 'text-xs font-semibold p-3 rounded-lg bg-rose-50 text-rose-800 border border-rose-200';
+          expEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>解析：${item.explain}`;
+        }
+      });
+
+      // Map 0..6 correct answers to IELTS Band 5.0 .. 8.5
+      const bandMap = [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.5];
+      const calculatedBand = bandMap[correctCount] || 6.0;
+      state.scores[moduleId] = calculatedBand;
+      state.wrongTopics[moduleId] = missedList;
+      markModuleCompleted(moduleId);
+      showToast(`測驗完成！答對 ${correctCount}/6 題，預估單科分數更新為 Band ${calculatedBand.toFixed(1)}`);
+    };
+
+    window.updateWritingWordCount = function() {
+      const text = document.getElementById('writingEssayInput').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('writingWordCount').textContent = words;
+      state.studentResponses.writingParagraph = text;
+      saveStateToStorage();
+    };
+
+    window.gradeWritingAI = function() {
+      const text = document.getElementById('writingEssayInput').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const lower = text.toLowerCase();
+
+      const targetWords = ['exacerbate', 'indispensable', 'foster', 'autonomy', 'disparity', 'tangible', 'consequently', 'therefore', 'however'];
+      const foundWords = targetWords.filter(w => lower.includes(w));
+      const hasExample = lower.includes('for instance') || lower.includes('for example') || lower.includes('such as');
+
+      let bandScore = 6.0;
+      if (words >= 100 && foundWords.length >= 4 && hasExample) bandScore = 8.0;
+      else if (words >= 80 && foundWords.length >= 3) bandScore = 7.5;
+      else if (words >= 55) bandScore = 6.5;
+      else bandScore = 5.5;
+
+      const summary = `字數 ${words} 字，運用學術詞彙 [${foundWords.join(', ') || '基本詞彙'}]，${hasExample ? '具備具體實例佐證' : '建議補充具體實例 (For instance)'}。`;
+
+      state.scores.writing = bandScore;
+      state.studentResponses.writingParagraph = text;
+      state.studentResponses.writingFeedbackSummary = summary;
+      markModuleCompleted('writing');
+
+      const resBox = document.getElementById('writingAIResult');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+          <div class="font-bold text-amber-400 text-base"><i class="fa-solid fa-robot mr-1.5"></i>AI 雅思考官四維批改報告</div>
+          <div class="text-xl font-black text-emerald-400">預估 Band ${bandScore.toFixed(1)}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">TR 任務回應</div><div class="font-bold text-white mt-0.5">${bandScore.toFixed(1)}</div></div>
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">CC 連貫銜接</div><div class="font-bold text-white mt-0.5">${hasExample ? bandScore.toFixed(1) : '6.5'}</div></div>
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">LR 詞彙資源</div><div class="font-bold text-amber-300 mt-0.5">${foundWords.length >= 4 ? '8.0' : '6.5'}</div></div>
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">GRA 文法多樣</div><div class="font-bold text-white mt-0.5">${bandScore.toFixed(1)}</div></div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          <strong class="text-white">診斷總評：</strong> ${summary} 您的段落原文與成績已自動儲存至教師成績回報單！
+        </p>
+      `;
+      showToast(`寫作批改完成！預估單科分數更新為 Band ${bandScore.toFixed(1)}`);
+    };
+
+    let prepTimerInterval = null;
+    window.startSpeakingPrepTimer = function() {
+      clearInterval(prepTimerInterval);
+      let secs = 60;
+      const el = document.getElementById('spPrepCountdown');
+      el.textContent = secs;
+      showToast('1 分鐘準備計時開始！請快速構思 Past-Present-Future 關鍵字。');
+      prepTimerInterval = setInterval(() => {
+        secs--;
+        el.textContent = secs;
+        if (secs <= 0) {
+          clearInterval(prepTimerInterval);
+          showToast('1 分鐘準備結束！請點擊麥克風開始 2 分鐘口說作答。');
+        }
+      }, 1000);
+    };
+
+    let isRecording = false;
+    let speechRecognitionInstance = null;
+
+    window.toggleSpeakingRecording = function() {
+      isRecording = !isRecording;
+      const wave = document.getElementById('speakingWaveform');
+      const title = document.getElementById('recordingStatusTitle');
+      const transcriptBox = document.getElementById('speakingTranscriptInput');
+
+      if (isRecording) {
+        wave.classList.remove('hidden');
+        title.textContent = '正在聆聽並即時轉錄語音...（再次點擊停止）';
+        title.classList.add('text-rose-600');
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          try {
+            speechRecognitionInstance = new SpeechRecognition();
+            speechRecognitionInstance.lang = 'en-US';
+            speechRecognitionInstance.continuous = true;
+            speechRecognitionInstance.interimResults = false;
+            speechRecognitionInstance.onresult = (event) => {
+              let spoken = '';
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                spoken += event.results[i][0].transcript + ' ';
+              }
+              transcriptBox.value = (transcriptBox.value.trim() + ' ' + spoken.trim()).trim();
+              state.studentResponses.speakingTranscript = transcriptBox.value;
+              saveStateToStorage();
+            };
+            speechRecognitionInstance.onerror = () => {
+              showToast('未偵測到麥克風輸入，您仍可直接編輯下方逐字稿進行分析。');
+            };
+            speechRecognitionInstance.start();
+          } catch (e) {
+            // Graceful fallback
+          }
+        } else {
+          showToast('此瀏覽器不支援即時語音辨識，請直接在下方文字框編輯口說逐字稿。');
+        }
+      } else {
+        wave.classList.add('hidden');
+        title.textContent = '錄音已結束，請點擊下方按鈕生成口說診斷';
+        title.classList.remove('text-rose-600');
+        if (speechRecognitionInstance) {
+          try { speechRecognitionInstance.stop(); } catch (e) {}
+        }
+      }
+    };
+
+    window.analyzeSpeakingAI = function() {
+      if (isRecording) toggleSpeakingRecording();
+      const text = document.getElementById('speakingTranscriptInput').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const lower = text.toLowerCase();
+      const fillerMatches = lower.match(/\b(um|uh|like)\b/g) || [];
+      const discourseMarkers = ['admittedly', 'however', 'looking back', 'in the long run', 'to be honest'].filter(m => lower.includes(m));
+      const bandVocab = ['perseverance', 'daunting', 'proficiency', 'milestone', 'rewarding', 'intuitive'].filter(v => lower.includes(v));
+
+      let bandScore = 6.5;
+      if (words >= 75 && discourseMarkers.length >= 2 && bandVocab.length >= 3 && fillerMatches.length <= 2) bandScore = 8.0;
+      else if (words >= 55 && bandVocab.length >= 2) bandScore = 7.5;
+      else if (words >= 35) bandScore = 6.5;
+      else bandScore = 5.5;
+
+      const summary = `總字數 ${words} 字，語篇標記 [${discourseMarkers.join(', ') || '無'}]，高分詞彙 [${bandVocab.join(', ') || '基本詞彙'}]，填充詞 ${fillerMatches.length} 次。`;
+
+      state.scores.speaking = bandScore;
+      state.studentResponses.speakingTranscript = text;
+      state.studentResponses.speakingFeedbackSummary = summary;
+      markModuleCompleted('speaking');
+
+      const resBox = document.getElementById('speakingAIResult');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+          <div class="font-bold text-amber-400 text-base"><i class="fa-solid fa-waveform-lines mr-1.5"></i>口說流利度與詞彙 AI 診斷</div>
+          <div class="text-xl font-black text-emerald-400">預估 Band ${bandScore.toFixed(1)}</div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center text-xs">
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">作答長度</div><div class="font-bold text-emerald-400 mt-0.5">${words} words</div></div>
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">填充詞 (um/uh)</div><div class="font-bold text-amber-300 mt-0.5">${fillerMatches.length} 次</div></div>
+          <div class="bg-slate-800 p-2.5 rounded-xl"><div class="text-slate-400">高分搭配詞</div><div class="font-bold text-indigo-300 mt-0.5">${bandVocab.length} 個</div></div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          <strong class="text-white">考官分析：</strong> ${summary} 口說逐字稿已自動存入教師成績回報單！
+        </p>
+      `;
+      showToast(`口說分析完成！預估單科分數更新為 Band ${bandScore.toFixed(1)}`);
+    };
+
+    // -----------------------------------------------------------
+    // 10. PROGRESS TRACKING, RADAR CHART & TEACHER REPORT EXPORT
+    // -----------------------------------------------------------
+    function markModuleCompleted(moduleId) {
+      state.completedModules[moduleId] = true;
+      saveStateToStorage();
+      const badge = document.getElementById(`badge-${moduleId}`);
+      if (badge) {
+        badge.textContent = `Band ${state.scores[moduleId].toFixed(1)}`;
+        badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold';
+      }
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      const doneCount = Object.values(state.completedModules).filter(Boolean).length;
+      const pct = Math.round((doneCount / 4) * 100);
+      document.getElementById('overallProgressText').textContent = `${pct}%`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+      const avg = (state.scores.listening + state.scores.reading + state.scores.writing + state.scores.speaking) / 4;
+      const roundedBand = (Math.round(avg * 2) / 2).toFixed(1);
+      document.getElementById('headerBandScore').textContent = roundedBand;
+    }
+
+    function showDiagnosticDashboard() {
+      pauseVideo();
+      clearInterval(state.quizTimerInterval);
+      document.getElementById('sprintWorkflowContainer').classList.add('hidden');
+      document.getElementById('diagnosticDashboardView').classList.remove('hidden');
+
+      const { listening, reading, writing, speaking } = state.scores;
+      const avg = (listening + reading + writing + speaking) / 4;
+      const overall = (Math.round(avg * 2) / 2).toFixed(1);
+
+      document.getElementById('dashOverallBand').textContent = overall;
+      document.getElementById('dashScoreL').textContent = listening.toFixed(1);
+      document.getElementById('dashScoreR').textContent = reading.toFixed(1);
+      document.getElementById('dashScoreW').textContent = writing.toFixed(1);
+      document.getElementById('dashScoreS').textContent = speaking.toFixed(1);
+      document.getElementById('dashVocabTotal').textContent = state.savedVocab.length;
+
+      renderRadarChartSVG([listening, reading, writing, speaking]);
+      renderRecommendations();
+    }
+
+    function renderRadarChartSVG(values) {
+      // values: [L, R, W, S] on scale 0..9
+      const svg = document.getElementById('radarChartSvg');
+      const cx = 180, cy = 180, maxR = 120;
+      const labels = ['聽力 Listening', '閱讀 Reading', '寫作 Writing', '口說 Speaking'];
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+      let gridPolygons = '';
+      [3, 5, 7, 9].forEach(level => {
+        const r = (level / 9) * maxR;
+        const pts = angles.map(a => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`).join(' ');
+        gridPolygons += `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1.5" />`;
+      });
+
+      let axes = '';
+      angles.forEach((a, i) => {
+        const x2 = cx + maxR * Math.cos(a);
+        const y2 = cy + maxR * Math.sin(a);
+        const lx = cx + (maxR + 28) * Math.cos(a);
+        const ly = cy + (maxR + 22) * Math.sin(a);
+        axes += `
+          <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-dasharray="3,3" />
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" class="text-[11px] font-bold fill-slate-700">${labels[i]}</text>
+        `;
+      });
+
+      const dataPoints = values.map((val, i) => {
+        const r = (val / 9) * maxR;
+        return `${cx + r * Math.cos(angles[i])},${cy + r * Math.sin(angles[i])}`;
+      }).join(' ');
+
+      const dots = values.map((val, i) => {
+        const r = (val / 9) * maxR;
+        const x = cx + r * Math.cos(angles[i]);
+        const y = cy + r * Math.sin(angles[i]);
+        return `<circle cx="${x}" cy="${y}" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />`;
+      }).join('');
+
+      svg.innerHTML = `
+        ${gridPolygons}
+        ${axes}
+        <polygon points="${dataPoints}" fill="rgba(99, 102, 241, 0.25)" stroke="#4f46e5" stroke-width="2.5" />
+        ${dots}
+      `;
+    }
+
+    function renderRecommendations() {
+      const { listening, reading, writing, speaking } = state.scores;
+      const items = [
+        {
+          skill: '寫作 Writing (重點提分項)',
+          score: writing,
+          tip: '每天練習 1 段 100 字 PEEL 論證段，強制使用 2 個名詞化結構與因果連接詞（Consequently / Thereby）。',
+          color: 'amber'
+        },
+        {
+          skill: '聽力 Listening (同義替換敏感度)',
+          score: listening,
+          tip: '精聽 Cambridge IELTS Part 3 對話，專門整理「轉折詞 however/actually 之後的自我更正句」。',
+          color: 'indigo'
+        },
+        {
+          skill: '閱讀 Reading (證據句定位速度)',
+          score: reading,
+          tip: '維持「先讀題幹畫錨點詞 → 回原文找證據句 → 比對邏輯邊界」三步驟，每篇控制在 18 分鐘內。',
+          color: 'emerald'
+        },
+        {
+          skill: '口說 Speaking (Part 2 時間軸)',
+          score: speaking,
+          tip: '考前針對「人物、地點、物品、事件」四大類題庫各準備一組 Past-Present-Future 通用萬用故事線。',
+          color: 'rose'
+        }
+      ];
+
+      document.getElementById('recommendationsList').innerHTML = items.map(it => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex items-start gap-3">
+          <span class="px-2 py-1 rounded-lg bg-${it.color}-100 text-${it.color}-700 font-extrabold text-xs shrink-0">
+            ${it.score.toFixed(1)}
+          </span>
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900">${it.skill}</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${it.tip}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------
+    // 11. VOCABULARY POPOVER & PERSONAL BANK DRAWER
+    // -----------------------------------------------------------
+    function openVocabPopover(wordKey, targetEl) {
+      const entry = VOCAB_DICT[wordKey];
+      if (!entry) return;
+
+      state.activePopoverWord = wordKey;
+      document.getElementById('popWord').textContent = entry.word;
+      document.getElementById('popPhonetic').textContent = entry.phonetic;
+      document.getElementById('popPos').textContent = entry.pos;
+      document.getElementById('popDef').textContent = entry.def;
+      document.getElementById('popExample').textContent = `"${entry.example}"`;
+
+      const popover = document.getElementById('vocabPopover');
+      popover.classList.remove('hidden');
+
+      const rect = targetEl.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 230, rect.bottom + 8);
+      const left = Math.min(window.innerWidth - 300, Math.max(16, rect.left - 40));
+      popover.style.top = `${top}px`;
+      popover.style.left = `${left}px`;
+    }
+
+    window.closeVocabPopover = function() {
+      document.getElementById('vocabPopover').classList.add('hidden');
+    };
+
+    function saveWordToBank(wordKey) {
+      if (!state.savedVocab.includes(wordKey)) {
+        state.savedVocab.push(wordKey);
+        saveStateToStorage();
+        updateVocabUI();
+        showToast(`已將 "${wordKey}" 加入個人雅思單字庫！`);
+      } else {
+        showToast(`"${wordKey}" 已經在您的單字庫中囉！`);
+      }
+    }
+
+    function updateVocabUI() {
+      document.getElementById('vocabCountBadge').textContent = state.savedVocab.length;
+      const listEl = document.getElementById('savedVocabList');
+
+      if (state.savedVocab.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">尚未收藏任何單字，請點擊影片字幕中的黃色高亮詞彙！</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.savedVocab.map(key => {
+        const item = VOCAB_DICT[key];
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-extrabold text-slate-900">${item.word}</span>
+                <span class="text-xs text-slate-500 font-mono ml-1.5">${item.phonetic}</span>
+              </div>
+              <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">${item.pos}</span>
+            </div>
+            <p class="text-xs font-bold text-indigo-700">${item.def}</p>
+            <p class="text-xs text-slate-500 italic">"${item.example}"</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openVocabDrawer = function() {
+      updateVocabUI();
+      document.getElementById('vocabDrawerBackdrop').classList.remove('hidden');
+    };
+
+    window.closeVocabDrawer = function() {
+      document.getElementById('vocabDrawerBackdrop').classList.add('hidden');
+    };
+
+    // -----------------------------------------------------------
+    // 12. TEACHER SUBMISSION REPORT (ONE-CLICK COPY & HTML EXPORT)
+    // -----------------------------------------------------------
+    function ensureStudentIdentity() {
+      const nameInput = document.getElementById('studentNameInput');
+      const classInput = document.getElementById('studentClassInput');
+      state.studentName = nameInput.value.trim();
+      state.studentClass = classInput.value.trim();
+
+      if (!state.studentName) {
+        nameInput.focus();
+        nameInput.classList.add('ring-2', 'ring-amber-400');
+        setTimeout(() => nameInput.classList.remove('ring-2', 'ring-amber-400'), 2500);
+        showToast('請先在上方綠色人像欄位輸入「學生姓名」，再匯出成績單！');
+        return false;
+      }
+      saveStateToStorage();
+      return true;
+    }
+
+    function getDiagnosticSummaryData() {
+      const { listening, reading, writing, speaking } = state.scores;
+      const avg = (listening + reading + writing + speaking) / 4;
+      const overall = (Math.round(avg * 2) / 2).toFixed(1);
+
+      const skillEntries = [
+        { name: '聽力 Listening', score: listening },
+        { name: '閱讀 Reading', score: reading },
+        { name: '寫作 Writing', score: writing },
+        { name: '口說 Speaking', score: speaking }
+      ];
+      skillEntries.sort((a, b) => a.score - b.score);
+      const weakestSkill = `${skillEntries[0].name} (Band ${skillEntries[0].score.toFixed(1)})`;
+
+      const elapsedSecs = Math.max(0, 120 * 60 - state.globalSeconds);
+      const elapsedMins = Math.floor(elapsedSecs / 60);
+      const completedCount = Object.values(state.completedModules).filter(Boolean).length;
+      const dateStr = new Date().toLocaleString('zh-TW', { hour12: false });
+
+      const wrongL = state.wrongTopics.listening.length ? state.wrongTopics.listening.join(', ') : '無錯題 / 尚未測驗';
+      const wrongR = state.wrongTopics.reading.length ? state.wrongTopics.reading.join(', ') : '無錯題 / 尚未測驗';
+
+      return {
+        studentName: state.studentName || '未填寫姓名',
+        studentClass: state.studentClass || '未填寫班級座號',
+        dateStr,
+        elapsedMins,
+        completedCount,
+        overall,
+        listening: listening.toFixed(1),
+        reading: reading.toFixed(1),
+        writing: writing.toFixed(1),
+        speaking: speaking.toFixed(1),
+        weakestSkill,
+        wrongL,
+        wrongR,
+        vocabCount: state.savedVocab.length,
+        vocabList: state.savedVocab.join(', ') || '無',
+        writingParagraph: state.studentResponses.writingParagraph || '（學生尚未於寫作測驗區提交段落）',
+        writingFeedback: state.studentResponses.writingFeedbackSummary || '尚未批改',
+        speakingTranscript: state.studentResponses.speakingTranscript || '（學生尚未於口說測驗區錄製/輸入逐字稿）',
+        speakingFeedback: state.studentResponses.speakingFeedbackSummary || '尚未分析'
+      };
+    }
+
+    window.copyTeacherReport = function() {
+      if (!ensureStudentIdentity()) return;
+      const d = getDiagnosticSummaryData();
+
+      const reportText = [
+        '========================================',
+        '📊 【IELTS 120分鐘高分衝刺】學生結業成績單',
+        '========================================',
+        `👤 學生姓名：${d.studentName}`,
+        `🏫 班級座號：${d.studentClass}`,
+        `📅 完成時間：${d.dateStr}（已學習約 ${d.elapsedMins} 分鐘｜完成 ${d.completedCount}/4 單元）`,
+        '',
+        `🏆 綜合預估落點：Overall Band ${d.overall}`,
+        `• 聽力 Listening：Band ${d.listening}（錯題：${d.wrongL}）`,
+        `• 閱讀 Reading ：Band ${d.reading}（錯題：${d.wrongR}）`,
+        `• 寫作 Writing ：Band ${d.writing}`,
+        `• 口說 Speaking：Band ${d.speaking}`,
+        `⚠️ 最需優先加強弱項：${d.weakestSkill}`,
+        '',
+        `📚 個人單字庫收藏（共 ${d.vocabCount} 字）：`,
+        d.vocabList,
+        '',
+        '✍️ 【Writing Task 2 學生作答段落】',
+        d.writingParagraph,
+        `→ AI 初步診斷：${d.writingFeedback}`,
+        '',
+        '🎙️ 【Speaking Part 2 學生口說逐字稿】',
+        d.speakingTranscript,
+        `→ AI 初步診斷：${d.speakingFeedback}`,
+        '========================================'
+      ].join('\n');
+
+      // Use execCommand('copy') for universal iframe & browser compatibility
+      const tempArea = document.createElement('textarea');
+      tempArea.value = reportText;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ 完整成績單已複製！可直接貼上至 LINE / Google Classroom 傳送給老師。');
+      } catch (err) {
+        showToast('複製失敗，請改用「匯出學習診斷單」下載檔案！');
+      }
+      document.body.removeChild(tempArea);
+    };
+
+    window.downloadHtmlCertificate = function() {
+      if (!ensureStudentIdentity()) return;
+      const d = getDiagnosticSummaryData();
+
+      const htmlContent = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>IELTS 120分鐘衝刺診斷證書 - ${d.studentName}</title>
+  <style>
+    body { font-family: "Noto Sans TC", "Inter", sans-serif; background: #f1f5f9; color: #0f172a; padding: 24px; }
+    .sheet { max-width: 800px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 40px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-top: 8px solid #4f46e5; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 24px; }
+    .badge { background: #eef2ff; color: #4f46e5; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
+    .overall-box { background: #0f172a; color: #ffffff; padding: 16px 24px; border-radius: 12px; text-align: center; }
+    .overall-score { font-size: 36px; font-weight: 900; color: #fbbf24; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; text-align: center; }
+    .card .val { font-size: 22px; font-weight: 800; color: #4f46e5; margin-top: 4px; }
+    .section { margin-top: 24px; }
+    .section h3 { font-size: 15px; color: #1e293b; border-left: 4px solid #059669; padding-left: 10px; margin-bottom: 10px; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+    @media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div>
+        <span class="badge">IELTS 120-MIN ACADEMIC SPRINT CERTIFICATE</span>
+        <h1 style="margin: 8px 0 4px; font-size: 24px;">雅思 120 分鐘高分衝刺學習診斷單</h1>
+        <p style="margin: 0; font-size: 13px; color: #475569;">學生姓名：<strong>${d.studentName}</strong> ｜ 班級座號：<strong>${d.studentClass}</strong> ｜ 日期：${d.dateStr}</p>
+      </div>
+      <div class="overall-box">
+        <div style="font-size: 11px; color: #cbd5e1;">OVERALL BAND</div>
+        <div class="overall-score">${d.overall}</div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card"><div style="font-size:12px;color:#64748b;">聽力 Listening</div><div class="val">${d.listening}</div></div>
+      <div class="card"><div style="font-size:12px;color:#64748b;">閱讀 Reading</div><div class="val">${d.reading}</div></div>
+      <div class="card"><div style="font-size:12px;color:#64748b;">寫作 Writing</div><div class="val">${d.writing}</div></div>
+      <div class="card"><div style="font-size:12px;color:#64748b;">口說 Speaking</div><div class="val">${d.speaking}</div></div>
+    </div>
+
+    <div class="section">
+      <h3>綜合學習診斷與錯題追蹤</h3>
+      <div class="box">• 完成單元進度：${d.completedCount} / 4 單元（累計學習時間：約 ${d.elapsedMins} 分鐘）
+• 優先加強弱項：${d.weakestSkill}
+• 聽力錯題紀錄：${d.wrongL} ｜ 閱讀錯題紀錄：${d.wrongR}
+• 個人單字庫收藏（${d.vocabCount} 字）：${d.vocabList}</div>
+    </div>
+
+    <div class="section">
+      <h3>Writing Task 2 實戰作答段落</h3>
+      <div class="box">${d.writingParagraph}\n\n[AI 診斷摘要] ${d.writingFeedback}</div>
+    </div>
+
+    <div class="section">
+      <h3>Speaking Part 2 實戰口說逐字稿</h3>
+      <div class="box">${d.speakingTranscript}\n\n[AI 診斷摘要] ${d.speakingFeedback}</div>
+    </div>
+
+    <div class="no-print" style="margin-top: 28px; text-align: center;">
+      <button onclick="window.print()" style="background:#4f46e5;color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;">列印或另存為 PDF 證書</button>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `IELTS診斷報告_${d.studentName}_${d.studentClass || 'Sprint'}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載可列印 A4 學習診斷單！');
+    };
+
+    window.resetAllStudentProgress = function() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      document.getElementById('studentNameInput').value = '';
+      document.getElementById('studentClassInput').value = '';
+      ['listening', 'reading', 'writing', 'speaking'].forEach(id => {
+        const badge = document.getElementById(`badge-${id}`);
+        if (badge) {
+          badge.textContent = '未完成';
+          badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold';
+        }
+      });
+      updateVocabUI();
+      updateOverallProgress();
+      showDiagnosticDashboard();
+      showToast('已清除所有學習紀錄，可重新開始測驗！');
+    };
+
+    // -----------------------------------------------------------
+    // 13. TOAST HELPER
+    // -----------------------------------------------------------
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
